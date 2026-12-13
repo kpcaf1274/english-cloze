@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f7fc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Gapnote · English practice</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c223e;--muted:#67708a;--line:#e2e5ef;--primary:#5748e5;--pale:#eeecff;--green:#0d825d;--red:#b94a32;--soft:#f6f7fb;--r:22px}
+body{margin:0;color:var(--ink);background:var(--soft);font-family:"Avenir Next",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+button,input,select{font:inherit;line-height:1.35;color:inherit;letter-spacing:inherit;min-width:0}
+input,select{background:#fff}
+button,select{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:600;border:0;background:none;border-radius:10px;padding:0;transition:background .15s,color .15s,box-shadow .15s,transform .15s}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #948af9;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+button i,.dropdown i,.verdict i,#stats i,.medal i{height:20px;width:20px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+i svg{width:100%;height:100%}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.25vw,39px);letter-spacing:-1.6px;line-height:1.2;font-weight:700}
+h2{font-size:21px;letter-spacing:-.65px;line-height:1.35}
+.wrap{width:min(1064px,92%);margin-inline:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.nav,nav,.brand,.heading,#filters,.questionTop,.meta,.bottom,.answerRow,.sessionTop,.actions,.foot,.verdict,.dialogHead,.summaryBtns{display:flex;align-items:center}
+.nav,.heading,.questionTop,.bottom,.sessionTop,.foot,.dialogHead{justify-content:space-between}
+.nav{height:78px}
+.brand{font-size:27px;letter-spacing:-1.3px;font-weight:750;gap:10px}
+nav{height:100%;gap:32px}
+nav button{color:#626b83;height:100%;position:relative;gap:8px;border-radius:0}
+nav button[aria-current],nav button:hover,.textButton:hover,#hintBtn:hover,#close:hover{color:var(--primary)}
+nav button[aria-current]::after{content:"";position:absolute;background:var(--primary);height:3px;border-radius:4px;bottom:0;width:100%}
+.counter{font:650 12px/21px system-ui;min-width:22px;border-radius:7px;padding-inline:5px;background:#eef0f6;color:var(--muted)}
+.counter.hot{background:#fff0e6;color:#b34b2c}
+#settings{width:43px;height:42px;border:1px solid var(--line);border-radius:13px}
+#settings:hover,.outline:hover,#close:hover{background:#f4f4fe;border-color:#cfcdf1}
+#settings i{width:21px;height:21px}
+main.wrap{padding:47px 0 38px}
+.heading{margin-bottom:25px;gap:16px}
+#filters{gap:14px}
+.modes{display:flex;padding:4px;gap:2px;background:#e9ebf4;border-radius:14px}
+.modes button{min-height:39px;font-size:14px;padding-inline:16px;color:#616982}
+.modes button[aria-pressed=true]{background:white;color:var(--primary);box-shadow:0 1px 4px #3433581c,0 1px 1px #3433580a}
+.modes button:hover{color:var(--primary)}
+.modes i{width:17px;height:17px}
+.dropdown{position:relative;display:flex;align-items:center}
+.dropdown select{appearance:none;-webkit-appearance:none;font-size:15px;font-weight:600;border:1px solid #dce0ec;border-radius:13px;min-height:46px;padding:0 40px 0 18px;width:100%}
+#level{min-width:134px}
+.dropdown i{position:absolute;right:15px;pointer-events:none;width:16px}
+.dropdown select:hover{border-color:#bbb6f0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:24px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);box-shadow:0 3px 6px #17153c03,0 7px 22px #23245104;border-radius:var(--r);overflow:hidden}
+.task{padding:32px 36px 26px;min-height:452px}
+#quiz{display:flex;flex-direction:column;min-height:392px}
+.questionTop{min-height:40px}
+.meta{gap:12px;font-size:15px;font-weight:550;color:var(--muted)}
+#badge{font:700 14px/30px system-ui;color:#5140d9;background:var(--pale);padding-inline:11px;border-radius:8px}
+#hintBtn{color:#525c76;font-size:14px;min-height:40px;border:1px solid var(--line);border-radius:12px;padding-inline:13px;gap:7px}
+#hintBtn i{color:#ce8706;width:18px}
+#hintBtn:hover,#hintBtn[aria-expanded=true]{background:#fffae9;border-color:#f5dfaa;color:#655028}
+#pairInfo{color:#5a4bcd;font-size:14px;font-weight:600;margin-top:14px}
+#prompt{margin:29px 0 30px;display:block;align-content:center;flex:auto;overflow-wrap:anywhere;font-size:clamp(25px,2.48vw,31px);line-height:1.57;letter-spacing:-.85px;font-weight:600}
+.gap{display:inline-block;width:3.15em;height:1.1em;background:#eeecff;border-radius:.2em .2em .08em .08em;box-shadow:inset 0 -2.5px #7463ed;vertical-align:-.13em;margin-inline:.09em}
+.filled{background:#e8f8f1;color:var(--green);padding:0 .12em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.filled.solution{background:var(--pale);color:#5142d5}
+#clue{margin:-8px 0 23px;font-size:15px;color:#624c22;background:#fff9e9;border:1px solid #f8e8be;border-radius:12px;padding:12px 16px;overflow-wrap:anywhere}
+#initial{margin-right:8px;letter-spacing:1px}
+.player{border-radius:16px;background:#f1f0ff;display:flex;align-items:center;padding:11px 13px;gap:16px;color:var(--primary);height:68px}
+#play{border-radius:50%;height:46px;width:46px;flex:none;color:white;background:var(--primary);box-shadow:0 3px 7px #5748e52e}
+#play i{width:21px;height:21px}
+#wave{flex:1;height:100%;overflow:hidden;gap:0;position:relative;align-items:center}
+#wave svg{width:100%;height:39px}
+#wave rect{transform-box:fill-box;transform-origin:center;fill:#9286fa}
+.playing #wave rect{fill:var(--primary);animation:pulse .72s ease-in-out infinite alternate}
+@keyframes pulse{0%{transform:scaleY(.34)}100%{transform:scaleY(1.16)}}
+.speed{border-left:1px solid #d6d3f4}
+.speed select{color:#5145c3;border:none;padding:0 19px 0 11px;min-height:35px;text-align:center;font-size:14px;background:transparent;font-variant-numeric:tabular-nums;border-radius:7px}
+.speed i{right:4px;width:15px}
+#speechError,#answerMessage{color:var(--red);font-size:14px;margin:10px 0 0;line-height:1.45}
+.answerRow{gap:12px;margin-top:28px}
+input,#audioOptions select{width:100%;height:54px;padding:0 17px;border:1.5px solid #d5d9e7;border-radius:13px;font-size:17px;font-weight:500}
+input:focus{outline:none;border-color:#8278ef;box-shadow:0 0 0 3px #edebff}
+input::placeholder{color:#828ba1;font-weight:450;opacity:1}
+.primary,.outline{border-radius:13px;padding:0 20px;min-height:48px;font-weight:650}
+.primary{background:var(--primary);box-shadow:0 2px 3px #31266c14;color:white;font-size:16px;min-height:54px;white-space:nowrap;flex-shrink:0}
+.primary:hover,#play:hover{background:#4638cb}
+.primary i{width:18px}
+#check i{color:#d7d2ff;margin-left:2px}
+.outline{border:1px solid #dce0ec;color:#454e6b;background:#fff}
+.bottom{gap:16px;margin-top:14px;min-height:33px}
+.textButton{color:var(--muted);font-size:14px;font-weight:550;gap:8px;min-height:36px}
+.textButton i{width:18px;height:18px}
+#instruction{font-size:13px;color:var(--muted);text-align:right}
+#reveal{white-space:nowrap}
+.progress{min-height:452px}
+.art{background:#eeecff;display:flex;justify-content:center;overflow:hidden}
+.art svg{display:block;width:100%;height:auto}
+.progressText{padding:24px 25px}
+.sessionTop h2{font-size:20px;font-weight:660}
+#fraction{font-weight:600;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+#segments{display:flex;gap:5px;margin-block:17px 22px}
+#segments span{height:7px;flex:1;background:#e9ecf4;border-radius:4px}
+#segments .hit{background:#25af88}
+#segments .miss{background:#f58a63}
+#stats{display:grid;gap:13px;font-size:15px;color:#4c5670;font-weight:500}
+#stats>div{display:flex;align-items:center;gap:10px}
+#stats strong{margin-left:auto;font-size:17px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+#stats i,.verdict i{color:#0c926b;width:26px;height:26px;padding:5px;background:#e0f8ee;border-radius:50%}
+#stats>div+div i,.incorrect .verdict i{color:#ce5a2b;background:#ffede4}
+#stats i svg{stroke-width:2.5}
+#new{width:100%;min-height:45px;margin-top:23px;font-size:14px}
+#new i{width:17px}
+.foot{margin-top:18px;gap:16px;padding-inline:4px}
+.foot .textButton{font-weight:500}
+#total{font-variant-numeric:tabular-nums}
+#help{white-space:nowrap}
+#feedback{margin-top:22px}
+#result{border-radius:14px;background:#effaf5;padding:16px 19px;color:#33475a;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+#result.incorrect{background:#fff6ef}
+.verdict{gap:9px;color:var(--green);font-size:17px;line-height:1.4}
+.verdict i{background:#cdf1e2}
+.incorrect .verdict{color:#ab4727}
+#result p,#contrast{margin-top:8px}
+#typed,#alternates{font-size:14px}
+#contrast{padding-top:10px;border-top:1px solid #1b235320}
+.actions{gap:12px;justify-content:flex-end;margin-top:20px}
+#summary{display:flex;align-items:center;flex-direction:column;text-align:center;justify-content:center;min-height:390px}
+#summary h2{font-size:29px;outline:0;letter-spacing:-1px}
+#summaryCopy{margin:14px auto 24px;color:var(--muted);max-width:430px}
+.medal{width:74px;height:74px;border-radius:24px;background:var(--pale);display:grid;place-items:center;color:var(--primary);margin-bottom:22px}
+.medal i{width:38px;height:38px}
+.summaryBtns{justify-content:center;gap:12px;flex-wrap:wrap}
+.summaryBtns .outline,.actions .outline{min-height:54px}
+dialog{color:inherit;background:white;border:0;box-shadow:0 20px 100px #1d164535;padding:0;border-radius:22px;max-width:min(510px,94vw);max-height:88vh;max-height:88dvh;width:100%}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#14193966}
+body:has(dialog[open]){overflow:hidden}
+.dialogHead{padding:20px 24px 18px 28px;border-bottom:1px solid var(--line);flex:none}
+.dialogHead h2{font-size:23px}
+#close{height:38px;width:38px;color:var(--muted);background:var(--soft)}
+.dialogScroll{padding:22px 28px 28px;overflow-y:auto;overscroll-behavior:contain}
+dialog p,dialog h3,dialog label{font-size:15px}
+dialog p{color:#55617a;line-height:1.58}
+dialog p+p{margin-top:12px}
+dialog h3,dialog label{font-weight:650;display:block;margin-bottom:6px;font-size:17px}
+dialog p+h3,dialog p+label,#sample{margin-top:20px}
+kbd{background:white;border:1px solid #d2d6df;border-bottom-width:2px;padding:2px 5px;font:600 12px system-ui;border-radius:5px}
+#audioOptions select,#search{font-size:16px;height:48px;margin:5px 0 12px}
+#sampleInfo{margin-top:12px}
+#levels{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#levels>div{display:flex;justify-content:space-between;gap:8px;padding:9px 14px;background:#f9faff;font-size:14px}
+#levels>div+div{border-top:1px solid var(--line)}
+#levels b{color:var(--primary)}
+#search{margin-top:17px}
+#matches details{border-bottom:1px solid var(--line);padding-block:9px}
+#matches summary{font-weight:600;cursor:pointer}
+#matches small{font-weight:600;color:var(--primary);margin-left:12px}
+#matches p{padding:5px 0;margin:0}
+#matches code{font-size:12px;color:#7369b0}
+@media(min-width:1350px){main.wrap{padding-top:60px}}
+@media(max-width:1020px){
+ .layout{grid-template-columns:minmax(0,1fr) 272px;gap:18px}
+ .progressText{padding:25px 21px}
+ .progress,.task{min-height:430px}
+ .task{padding:27px 26px 22px}
+ #quiz,#summary{min-height:380px}
+ .primary{padding-inline:15px;font-size:15px}
+ #instruction{font-size:12px}
+ #check i{display:none}
+ .player{gap:10px}
+ #stats{gap:11px}
+ nav{gap:22px}
+}
+@media(max-width:820px){
+ .wrap{width:min(680px,92%)}
+ .nav{height:68px}
+ nav{gap:18px}
+ main.wrap{padding-top:30px}
+ .heading{margin-bottom:22px}
+ .layout{grid-template-columns:100%;gap:16px}
+ .progress{display:flex;align-items:stretch;min-height:0}
+ .art{flex:0 0 155px;align-items:center}
+ .art svg{transform:scale(1.18)}
+ .progressText{flex:1;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 7px auto;gap:10px 22px;padding:18px 20px}
+ .sessionTop h2{font-size:17px}
+ #segments{margin:0}
+ #stats{grid-auto-flow:column;font-size:14px;gap:16px;justify-content:start}
+ #stats>div{gap:6px}
+ #stats strong{font-size:15px}
+ #stats i{width:20px;height:20px;padding:3px}
+ #new{margin:0;align-self:center;grid-column:2;grid-row:1/-1;padding:0 13px}
+ #filters{gap:10px}
+ .modes button{padding-inline:12px;gap:6px}
+ #level{min-width:118px;padding-left:13px}
+ .foot{margin-top:13px}
+ .brand{font-size:23px;gap:7px}
+ .brand svg{width:35px}
+ #library span{display:none}
+}
+@media(max-width:700px){
+ .wrap{width:min(560px,92%)}
+ .heading{flex-wrap:wrap;gap:17px}
+ #filters{width:100%}
+ .modes{flex:1}
+ .modes button{flex:1;min-height:38px;padding-inline:9px}
+ #level{min-height:46px;min-width:120px}
+ #new{width:42px;font-size:0;gap:0;padding:0;min-height:41px}
+ #new i{width:19px}
+ .art{flex-basis:118px}
+ .art svg{transform:scale(1.34)}
+ nav{gap:16px}
+ #practice i,#review i{display:none}
+ #settings{width:36px;height:36px;border:none}
+ nav button{font-size:14px;gap:5px}
+ .foot .textButton{font-size:13px}
+}
+@media(max-width:540px){
+ .wrap{width:calc(100% - 32px)}
+ nav{gap:12px}
+ #settings{width:27px}
+ .nav{height:63px}
+ .brand{font-size:21px;letter-spacing:-1px;gap:5px}
+ .brand svg{width:31px}
+ .counter{font-size:11px;line-height:19px;min-width:19px;border-radius:6px}
+ #practice{font-size:0;width:26px;gap:0}
+ #practice i{display:flex}
+ #library,#settings,#practice{width:32px;min-height:44px}
+ main.wrap{padding:24px 0}
+ .heading{gap:15px;margin-bottom:16px}
+ h1{font-size:28px;letter-spacing:-1px}
+ #back{font-size:13px;min-height:40px;padding-inline:12px;gap:5px}
+ .card{border-radius:18px}
+ .task{min-height:0;padding:19px 19px 15px}
+ #quiz,#summary{min-height:0}
+ #summary{padding:24px 0}
+ .meta{gap:9px;font-size:14px}
+ #hintBtn{font-size:13px;gap:5px;padding-inline:10px;min-height:40px}
+ #badge{font-size:13px;line-height:28px;padding-inline:9px}
+ #prompt{font-size:clamp(22px,5.6vw,26px);letter-spacing:-.58px;margin:22px 0;line-height:1.57;min-height:74px}
+ #pairInfo{font-size:13px}
+ #clue{font-size:14px;margin-bottom:16px;padding:10px 13px}
+ .player{height:59px;border-radius:13px;padding:8px 9px}
+ #play{width:42px;height:42px}
+ .speed select{padding-left:7px;font-size:14px}
+ .answerRow{display:grid;margin-top:19px;gap:11px}
+ input,.primary{height:50px;min-height:50px;font-size:16px}
+ #answer{padding:0 13px}
+ .bottom{justify-content:center;margin-top:9px;min-height:36px}
+ #instruction{display:none}
+ #next{width:100%}
+ #feedback{margin-top:16px}
+ #result{font-size:14px;padding:14px}
+ .verdict{font-size:16px}
+ .actions{margin-top:15px}
+ .layout{gap:14px}
+ .progressText{padding:15px 14px;column-gap:10px}
+ .art{flex:0 0 86px}
+ .art svg{transform:scale(1.62)}
+ #stats{font-size:12px;gap:12px}
+ #stats>div{gap:5px}
+ #stats strong{font-size:14px}
+ #fraction{font-size:13px}
+ .sessionTop h2{font-size:15px;letter-spacing:-.3px}
+ #segments{gap:3px}
+ .foot{margin-top:10px;gap:6px;padding-inline:0}
+ .foot .textButton{gap:5px;font-size:12px}
+ .foot i{width:15px;height:15px}
+ .dialogHead{padding:16px 19px}
+ .dialogScroll{padding:19px}
+ #filters{gap:8px}
+ #level{font-size:14px;min-width:106px;padding:0 27px 0 12px}
+ #filters .dropdown i{right:8px}
+}
+@media(max-width:405px){
+ .art{flex-basis:71px}
+ #stats{gap:10px}
+ #stats>div{gap:4px}
+ #stats i{width:16px;height:16px;padding:2px}
+ .progressText{padding:14px 11px}
+ .modes button{padding-inline:5px;font-size:13px;gap:5px}
+ #new{width:37px}
+}
+@media(max-width:370px){
+ nav{gap:6px}
+ #library,#settings,#practice{width:27px}
+ .brand{font-size:19px}
+ .brand svg{width:27px}
+ .art,.modes i,#total i{display:none}
+ .task{padding:15px}
+ .foot .textButton{font-size:11px}
+ #restart .actions{flex-wrap:wrap}
+ .wrap{width:calc(100% - 24px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true">
+        <path d="M1 14Q1 2 14 2H28Q41 2 41 15V25Q41 37 28 37H18L10 41Q8 42 8 39V36Q1 33 1 25Z" fill="#5848e5"/>
+        <path d="M10.5 18v4m7-11v18m7-15v12m7-9v6" fill="none" stroke="white" stroke-width="3.8" stroke-linecap="round"/>
+      </svg>Gapnote
+    </div>
+    <nav aria-label="Practice and tools">
+      <button id="practice" aria-current="page"><i data-i="edit"></i>Practice</button>
+      <button id="review"><i data-i="repeat"></i>Review<span id="reviewCount" class="counter">0</span></button>
+      <button id="library" title="Browse library" aria-label="Browse library"><i data-i="book"></i><span>Library</span></button>
+      <button id="settings" aria-label="Audio settings" title="Audio settings"><i data-i="settings"></i></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1 id="title">Fill in the blank</h1>
+    <div id="filters">
+      <div class="modes" role="group" aria-label="Question order">
+        <button id="shuffle" aria-pressed="true" title="Shuffle meanings"><i data-i="shuffle"></i>Shuffle</button>
+        <button id="compare" aria-pressed="false" title="Practice two meanings of the same word in a row"><i data-i="compare"></i>Compare</button>
+      </div>
+      <label class="dropdown"><select id="level" aria-label="CEFR level">
+        <option value="All">All levels</option><option value="A1">A1</option><option value="A2">A2</option>
+        <option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option>
+      </select><i data-i="down"></i></label>
+    </div>
+    <button id="back" class="outline" hidden><i data-i="left"></i>Back to practice</button>
+  </div>
+  <div class="layout">
+    <section class="card task" aria-label="Exercise">
+      <div id="quiz">
+        <div class="questionTop">
+          <div class="meta"><span id="badge">A2</span><span id="part">Phrasal verb</span></div>
+          <button id="hintBtn" aria-expanded="false" aria-controls="clue"><i data-i="bulb"></i><span>Show hint</span></button>
+        </div>
+        <div id="pairInfo" hidden></div>
+        <div id="prompt" aria-live="polite" aria-atomic="true"></div>
+        <div id="clue" hidden><b id="initial"></b> <span id="hintText"></span></div>
+        <div class="player">
+          <button id="play" title="Play sentence (Alt + P)" aria-label="Play sentence"><i data-i="play"></i></button>
+          <button id="wave" type="button" tabindex="-1" aria-hidden="true" title="Play sentence"></button>
+          <label class="dropdown speed"><select id="rate" aria-label="Speech speed">
+            <option value="0.6">0.6×</option><option value="0.75">0.75×</option><option value="0.9">0.9×</option>
+            <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option>
+          </select><i data-i="down"></i></label>
+        </div>
+        <div id="speechError" role="status" hidden></div>
+        <form id="form" autocomplete="off">
+          <div class="answerRow">
+            <input id="answer" aria-label="Missing word or phrase" lang="en" autocomplete="off" autocapitalize="off" inputmode="text" autocorrect="off" spellcheck="false" maxlength="160" enterkeyhint="go" placeholder="Type your answer" aria-describedby="answerMessage">
+            <button class="primary" id="check" type="submit">Check answer<i data-i="enter"></i></button>
+          </div>
+          <div id="answerMessage" role="status" hidden></div>
+          <div class="bottom">
+            <button type="button" class="textButton" id="reveal"><i data-i="eye"></i>Reveal answer</button>
+            <span id="instruction">Type the missing word or phrase.</span>
+          </div>
+        </form>
+        <div id="feedback" hidden>
+          <div id="result" role="status" aria-live="polite" aria-atomic="true">
+            <div class="verdict"><i data-i="tick"></i><b id="verdict"></b></div>
+            <p id="typed" hidden></p>
+            <p id="alternates" hidden></p>
+            <p id="why"></p>
+            <div id="contrast" hidden></div>
+          </div>
+          <div class="actions"><button id="next" class="primary"><span>Next question</span><i data-i="right"></i></button></div>
+        </div>
+      </div>
+      <div id="summary" hidden>
+        <div class="medal"><i data-i="flag"></i></div>
+        <h2 id="summaryTitle" tabindex="-1"></h2><p id="summaryCopy"></p>
+        <div class="summaryBtns"><button id="redo" class="primary"></button><button id="resume" class="outline">Back to practice</button></div>
+      </div>
+    </section>
+    <aside class="card progress" aria-label="Your progress">
+      <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 320 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="feathers" x1="0" x2=".3" y1="0" y2="1"><stop stop-color="#ffe388"/><stop offset="1" stop-color="#ffc447"/></linearGradient>
+ <linearGradient id="phones" x1="0" x2=".3" y1="0" y2="1"><stop stop-color="#9185ff"/><stop offset="1" stop-color="#5948e5"/></linearGradient>
+</defs>
+<path d="M4 139Q43 111 84 130T168 136T255 123T321 130V187H0Z" fill="#e2dfff"/>
+<ellipse cx="160" cy="169" rx="107" ry="7" fill="#d1cbff"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <g stroke="#5848d0" stroke-width="4.2">
+  <path d="M74 70V51l17-4v17m145 36V81l13 4"/>
+  <path d="M74 51l17-4" stroke-width="6"/>
+ </g>
+ <g fill="#5848d0">
+  <ellipse transform="rotate(-18 69 70)" cx="69" cy="70" rx="7.4" ry="5.8"/>
+  <ellipse transform="rotate(-18 86 65)" cx="86" cy="65" rx="7.4" ry="5.8"/>
+  <ellipse transform="rotate(-18 231 100)" cx="231" cy="100" rx="7.5" ry="5.8"/>
+ </g>
+ <g fill="#ffbc36">
+  <path d="M231 26q1 11 11 12-10 2-11 13-2-11-12-13 10-1 12-12M61 103q2 9 10 10-8 1-10 10-1-9-9-10 8-1 9-10M270 60q1 6 8 7-7 1-8 7-1-6-7-7 6-1 7-7"/>
+ </g>
+ <path d="M38 79h9m-4.5-4.5v9m218 36h9m-4.5-4.5v9M103 22h7m-3.5-3.5v7" stroke="#a09af1" stroke-width="3"/>
+ <circle cx="202" cy="22" r="3" fill="#b5acf9"/><circle cx="44" cy="45" r="3" fill="#b5acf9"/>
+ <g stroke="#2c2959" stroke-width="2.8">
+  <path d="M81 151h145q10 0 10 9t-10 9H81Z" fill="#6051db"/>
+  <path d="M83 154h42v12H83q-5-6 0-12Z" fill="#fffef8" stroke="none"/>
+  <path d="M125 151v18m8-18v18m84-18v18m6-18v18M84 151q-6 9 0 18"/>
+  <path d="M95 133h134v18H95q-10 0-10-9t10-9Z" fill="#9f94ff"/>
+  <path d="M109 136h116q-4 6 0 12H109q-6-6 0-12Z" fill="#fffdf5" stroke="none"/>
+  <path d="M227 133q-6 9 0 18m-120-18q-9 9 0 18"/>
+  <path d="M173 141h19v17l-9-6-10 6Z" fill="#ff846a" stroke-width="2"/>
+  <path d="M118 141h32m54 1h10" stroke="#e8decc" stroke-width="2"/>
+  <path d="M109 65q-11-3-11 16t13 17h9V66Z" fill="#6555dc"/>
+  <path d="M134 119v9l-8 2q-4 3 0 5h14q4-1 3-6l-1-10m28 0v9l-8 2q-4 3 0 5h14q4-1 3-6l-1-10" fill="#ff9252"/>
+  <path d="M110 79c0-26 20-45 49-45s45 20 47 46c1 10 6 16 16 16q7 1 2 9-7 12-25 16c-24 6-54 6-72-2q-22-10-17-40Z" fill="url(#feathers)"/>
+  <path d="M120 103q17 17 50 4 10 8 29 2-17 15-51 14-24-2-28-20Z" stroke="none" fill="#ffb537"/>
+  <path d="M173 90c-21 5-24 19-13 24 12 6 31-4 35-14 1-4-3-5-8-6" fill="#ffb239"/>
+  <path d="M130 50q-4-12 3-14t15 7q-3-14 5-14 6 0 10 12" fill="#ffda63"/>
+  <path d="M109 87q-20-1-20 6 0 4 17 7l7-2 3-6Z" fill="#ff8f46"/>
+  <path d="M94 94h12" stroke-width="1.7"/>
+  <path d="M105 69q2-49 53-49 48 2 50 58l-12 2q-2-44-38-48-37-1-44 34Z" fill="url(#phones)"/>
+  <path d="M111 53q14-34 52-28" fill="none" stroke="#b5adff" stroke-width="3.3"/>
+  <rect x="171" y="60" width="39" height="45" rx="16" fill="#39346e" transform="rotate(-9 190 83)"/>
+  <rect x="180" y="60" width="33" height="43" rx="15" fill="url(#phones)" transform="rotate(-9 196 81)"/>
+  <path d="M190 69q5-4 11-1" stroke="#c6bfff" stroke-width="3.2"/>
+ </g>
+ <path d="M191 82v4m5-9v13m5-11v8" stroke="#fefeff" stroke-width="2.6" transform="rotate(-9 196 82)"/>
+ <ellipse cx="132" cy="81" rx="5.6" ry="7" fill="#2c2959"/><circle cx="134" cy="79" r="1.9" fill="white"/>
+ <ellipse cx="143" cy="94" rx="9" ry="5.2" fill="#ff9470"/>
+</g></svg>
+
+      </div>
+      <div class="progressText">
+        <div class="sessionTop"><h2 id="sessionName">This session</h2><span id="fraction"></span></div>
+        <div id="segments" role="img" aria-label="Session progress"></div>
+        <div id="stats">
+          <div><i data-i="tick"></i>Correct<strong id="correct">0</strong></div>
+          <div><i data-i="repeat"></i>To review<strong id="missed">0</strong></div>
+        </div>
+        <button id="new" class="outline"><i data-i="refresh"></i>New session</button>
+      </div>
+    </aside>
+  </div>
+  <div class="foot">
+    <button class="textButton" id="total"><i data-i="stack"></i><span></span></button>
+    <button id="help" class="textButton"><i data-i="help"></i>How to play</button>
+  </div>
+</main>
+<noscript>Turn on JavaScript to practice with Gapnote.</noscript>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="dialogHead"><h2 id="panelTitle"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div>
+  <div class="dialogScroll">
+    <section id="how">
+      <h3>Complete the sentence</h3>
+      <p>Use the form that fits the sentence. One blank can hold several words. For two blanks, type just the missing parts in order, separated by a space. You can also type the phrase with the words between the blanks.</p>
+      <p>Use <b>Show hint</b> for the first letters and a clue. Capital letters and final punctuation are optional. Some questions have more than one accepted answer. Other natural answers may be possible.</p>
+      <h3>Choose a mode</h3>
+      <p><b>Shuffle</b> gives you ten different meanings in random order. <b>Compare</b> pairs two meanings of each word or phrase. The comparison appears after the second answer.</p>
+      <h3>Review mistakes</h3>
+      <p>Missed and revealed answers go to Review. Answer them correctly there to clear them. You can switch back to your practice session at any time. Progress lasts until you close or reload the page.</p>
+      <h3>Listen and type</h3>
+      <p>The player says “blank” before you answer and reads the full sentence afterward. Use the speed menu to slow it down.</p>
+      <p><kbd>Enter</kbd> checks an answer or continues. <kbd>Alt</kbd> + <kbd>P</kbd> plays or stops the sentence.</p>
+    </section>
+    <section id="audioOptions">
+      <label for="voice">English voice</label><select id="voice"></select>
+      <p id="voiceInfo"></p>
+      <label for="speedOptions">Speech speed</label><select id="speedOptions"></select>
+      <p>Before you answer, the voice says “blank” for each gap. After you check, it reads the complete sentence.</p>
+      <button id="sample" class="outline"><i data-i="play"></i>Test voice</button>
+      <p id="sampleInfo" role="status"></p>
+    </section>
+    <section id="catalog">
+      <p id="libraryIntro"></p>
+      <div id="levels"></div>
+      <p>Levels are practice estimates. Each entry has two meanings and five original examples per meaning.</p>
+      <input type="search" aria-label="Search the library" id="search" placeholder="Search words and phrases" autocomplete="off" spellcheck="false">
+      <div id="matches"></div>
+    </section>
+    <section id="restart">
+      <p id="restartNote"></p>
+      <div class="actions"><button id="keep" class="outline">Keep practicing</button><button class="primary" id="confirm">Start session</button></div>
+    </section>
+  </div>
+</dialog>
+<script>
+"use strict";
+(() => {
+const $=id=>document.getElementById(id);
+const symbols={
+ edit:'<path d="M14 5l5 5M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15zM13 20h8"/>',
+ repeat:'<path d="M3 12a9 9 0 1 1 2.8 6.5M3 5v7h6M12 7v5l3 2"/>',
+ book:'<path d="M12 6Q8 3 2 5v15q6-2 10 0 4-2 10 0V5q-6-2-10 1v14"/>',
+ settings:'<path d="M10 2h4l.8 2.7 2 .9 2.5-1.2L22 8l-1.9 2.2v3.6L22 16l-2.7 3.6-2.5-1.2-2 .9L14 22h-4l-.8-2.7-2-.9-2.5 1.2L2 16l1.9-2.2v-3.6L2 8l2.7-3.6 2.5 1.2 2-.9z"/><circle cx="12" cy="12" r="3.4"/>',
+ shuffle:'<path d="M3 5h2c6 0 8 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 3.5-1.6 5-4m4-6c1.7-2.5 3-4 5-4h2m-4-4 4 4-4 4"/>',
+ compare:'<path d="M3 7h18l-5-5m5 15H3l5 5"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ left:'<path d="M20 12H4l7-7m-7 7 7 7"/>',
+ right:'<path d="M4 12h16l-7-7m7 7-7 7"/>',
+ bulb:'<path fill="#ffe59f" d="M8.7 16.4c0-3-3.7-3.9-3.7-8.2A7 7 0 0 1 19 8c0 4.4-3.7 5.5-3.7 8.4z"/><path d="M9 19.4h6M11 22h2"/>',
+ play:'<path d="M6.5 4.9c0-1.6 1.3-2.1 2.6-1.3l11 7.1q2 1.3 0 2.6l-11 7.1c-1.3.8-2.6.3-2.6-1.3Z" fill="currentColor" stroke="none"/>',
+ stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>',
+ enter:'<path d="M20 5v7q0 2-2 2H4l5-5m-5 5 5 5"/>',
+ eye:'<path d="M2 12q10-16 20 0Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.2"/>',
+ tick:'<path d="m5 12 5 5 9-10" stroke-width="2.8"/>',
+ flag:'<path d="M5 22V4q4-3 8-1t7 0v11q-4 2-7 0t-8 1"/>',
+ refresh:'<path d="M3 10a9 9 0 0 1 15.3-4.5L21 8M21 3v5h-5M21 14a9 9 0 0 1-15.3 4.5L3 16m0 5v-5h5"/>',
+ stack:'<path d="M2 7l10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.1"/>',
+ close:'<path d="M6 6l12 12M18 6 6 18"/>'
+};
+function icon(el,key){
+ // Only fixed, local artwork is added as markup.
+ el.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+symbols[key]+'</svg>';
+}
+document.querySelectorAll('[data-i]').forEach(el=>icon(el,el.dataset.i));
+function node(type,caption,className) {
+ const el=document.createElement(type);
+ el.textContent=caption;
+ if(className) el.className=className;
+ return el;
+}
+function text(id,caption) {$(id).textContent=caption;}
+function show(id,visible) {$(id).hidden=!visible;}
+function setNote(id,message) {text(id,message);show(id,Boolean(message));}
+const source=[["A1","play","play.game","Verb","Do a sport or a game.","Use “play” before the name of a game or sport, as in “play chess” or “play soccer.”",[["We ___ soccer in the park after school.","play"],["Do you want to ___ cards on the train?","play"],["My sister ___ tennis every Sunday.","plays"],["Who ___ chess with you yesterday?","played"],["Let's ___ a game before dinner.","play"]]],
+["A1","play","play.music","Verb","Make music with an instrument.","Use “play” with an instrument or a piece of music. Instruments often take “the,” as in “play the guitar.”",[["Can you ___ the guitar?","play"],["My dad ___ the piano at home.","plays"],["She ___ a song for us on her new violin.","played"],["I'm learning to ___ the drums.","play"],["Who is ___ that lovely music on the flute?","playing"]]],
+["A1","have","have.own","Verb","Own or carry something.","Use “have” for things that belong to you or that you carry. With he, she or it, use “has.”",[["I ___ a red bike and a blue one.","have","own"],["Do you ___ a pen I can use?","have"],["My brother ___ two cats.","has","owns"],["We don't ___ a car.","have","own"],["She ___ her keys in her hand.","had"]]],
+["A1","have","have.meal","Verb","Eat a meal or drink something.","Here “have” means eat or drink. The food or drink tells you which one.",[["We ___ breakfast at seven every day.","have","eat"],["Would you like to ___ a cup of tea with me?","have","drink"],["What did you ___ for lunch?","have","eat"],["He ___ a sandwich on the bus.","had","ate"],["Let's ___ dinner outside tonight.","have","eat"]]],
+["A1","watch","watch.look","Verb","Look at something for a while.","Watch is useful when something moves or changes while you look at it.",[["Let's ___ a movie tonight.","watch","see"],["My cat ___ the birds from the window.","watches"],["Did you ___ the game on TV?","watch","see","catch"],["We ___ the sun go down.","watched","saw"],["I like to ___ the fish swim.","watch"]]],
+["A1","watch","watch.time","Noun","A small clock you wear.","A watch tells you the time. You can wear one on your wrist.",[["I wear a ___ on my left wrist.","watch"],["My ___ says it's six o'clock.","watch"],["He took off his ___ before he went swimming.","watch"],["Is that gold ___ a gift from your dad?","watch"],["The hands on my ___ have stopped moving.","watch"]]],
+["A1","get","get.receive","Verb","Receive something from someone.","Get often means receive. Its past form is got.",[["Did you ___ my text last night?","get","receive"],["I ___ a letter from my friend in Spain.","got","received"],["We ___ a card from her every year.","get","receive"],["What did you ___ for your birthday?","get","receive"],["He ___ a lot of emails at work.","gets","receives"]]],
+["A1","get","get.arrive","Verb","Reach a place.","Use “get to” before a place, as in “get to school.” Say “get home” and “get here” without “to.”",[["What time do you ___ home from school?","get"],["We ___ to the station at nine.","got"],["How can I ___ to the beach from here?","get"],["Please call me when you ___ there.","get","arrive"],["What time does the bus ___ to town?","get"]]],
+["A1","light","light.lamp","Noun","Something you switch on to see in the dark.","A light is a lamp or another device that makes a place brighter.",[["Please turn on the ___. It's dark in here.","light","lamp"],["There's a small ___ by my bed.","light","lamp"],["The bathroom ___ is still on.","light"],["Who turned off the kitchen ___?","light"],["This bike has a red ___ at the back.","light"]]],
+["A1","light","light.weight","Adjective","Easy to lift or carry.","Light describes something that weighs very little. Its opposite is heavy.",[["This bag is so ___ I can lift it with one finger.","light"],["The box looks heavy, but it's very ___.","light"],["This coat is warm but ___. It weighs very little.","light"],["Your new bike is much ___ than mine.","lighter"],["These shoes are as ___ as paper.","light"]]],
+["A1","open","open.action","Verb","Move something so you can get in or see inside.","As a verb, open describes a change. The object tells you what you move or uncover.",[["Can you ___ the window? It's hot in here.","open"],["I can't ___ the door with this key.","open","unlock"],["She ___ her birthday present after lunch.","opened"],["Please ___ your books to page five.","open"],["He ___ his eyes and saw the sun.","opened"]]],
+["A1","open","open.hours","Adjective","Ready for customers.","“Open” describes a place that is serving customers. It can follow “be” or “stay.”",[["Is the bank ___ on Saturdays?","open"],["The store is ___ from nine to six.","open"],["Which cafés are ___ now?","open"],["Our library stays ___ until eight.","open"],["The market isn't ___ yet. Let's come back at ten.","open"]]],
+["A1","right","right.correct","Adjective","True or correct.","“Right” means correct here. You can say “the right answer” or “you’re right.”",[["Is this the ___ answer to question two?","right","correct"],["You're ___. Her name is Anna.","right","correct"],["I got all five answers ___.","right","correct"],["Which of these numbers is ___?","right","correct"],["Are you sure we have the ___ address?","right","correct"]]],
+["A1","right","right.direction","Adverb","On the side opposite left.","Turn right to go in the direction opposite left. “On the right” tells you where something is.",[["Turn ___ at the bank, then left at the park.","right"],["The shop is on your ___, across from the café on your left.","right"],["Look left and then ___ before you cross.","right"],["The stairs are on the left and the lift is on the ___.","right"],["The bus goes ___ here. We need the one that goes left.","right"]]],
+["A1","like","like.enjoy","Verb","Think something is good or pleasant.","You can like a thing or an activity. Say “I like music” or “I like singing.”",[["Do you ___ spicy food?","like","enjoy","love"],["I ___ reading in bed.","like","enjoy","love"],["He ___ his new teacher very much.","likes","loves"],["My friends don't ___ cold weather.","like","enjoy"],["Which color do you ___ best?","like","love"]]],
+["A1","like","like.similar","Preposition","Similar to someone or something.","Use “like” to make a comparison. Something can look, sound or taste like something else.",[["You look just ___ your mother.","like"],["This cloud looks ___ a big white dog.","like"],["That sounds ___ a train.","like"],["These apples taste ___ pears.","like"],["My little boy wants to be ___ his dad.","like"]]],
+["A1","work","work.job","Verb","Do a job.","Say where you work with “work at,” name your employer with “work for” and give your job title with “work as.”",[["I ___ at a hotel near the sea.","work"],["Where does your dad ___?","work"],["She ___ as a cook in a small café.","works"],["Do you ___ on Sundays?","work"],["We ___ together at the same shop last year.","worked"]]],
+["A1","work","work.function","Verb","Do what a machine or tool should do.","When a device works, it does its job. The device is the subject.",[["My phone doesn't ___ in the lift.","work"],["Does this old radio still ___?","work"],["The clock ___ again with a new battery.","works"],["Neither of these pens ___ on wet paper.","works"],["The lights ___ yesterday. Now the room is dark.","worked"]]],
+["A1","can","can.ability","Modal verb","Be able to do something.","Put “can” before a verb in its base form to show ability. The form stays the same with every subject.",[["My baby brother ___ walk now.","can"],["How many languages ___ you speak?","can"],["I ___ swim all the way across the pool.","can"],["She's only four and she ___ already read.","can"],["We ___ see the sea from our kitchen.","can"]]],
+["A1","can","can.container","Noun","A metal container for food or a drink.","A can holds food or a drink. Name the contents after “a can of,” as in “a can of beans.”",[["He opened a ___ of beans.","can","tin"],["I'd like a ___ of cola, please.","can"],["Put the empty soda ___ in this bin.","can"],["We need two ___ of tomatoes for the soup.","cans","tins"],["The cat food comes in a small metal ___.","can","tin"]]],
+["A1","drink","drink.action","Verb","Take liquid into your mouth and swallow it.","Drink is a verb here. Its past form is drank.",[["I ___ water with every meal.","drink","have"],["Do you ___ coffee in the morning?","drink","have"],["The dog ___ all the water in the bowl.","drank"],["Please ___ your milk before you go.","drink"],["What are you ___ from that cup?","drinking"]]],
+["A1","drink","drink.liquid","Noun","Something you can have when you are thirsty.","A drink is a portion of liquid. It can be hot or cold.",[["Would you like a hot ___?","drink"],["I'm thirsty. Can I have a ___ of water?","drink"],["What's your favorite cold ___?","drink"],["There are snacks and ___ on the table.","drinks"],["She bought a sandwich and a ___ for lunch.","drink"]]],
+["A1","back","back.body","Noun","The part of your body behind your chest.","Your back is the part of your body between your neck and the bottom of your spine.",[["I carry my baby on my ___.","back"],["My ___ hurts when I sit all day.","back"],["Lie on your ___ and look up at the sky.","back"],["Can you put some sun cream on my ___?","back"],["The cat was asleep on its ___, with all four feet in the air.","back"]]],
+["A1","back","back.return","Adverb","To where someone or something was before.","“Back” shows a return to an earlier place or person. It often follows “go,” “come,” “put” or “give.”",[["When will you come ___ from school?","back"],["Please give me my pencil ___.","back"],["We went ___ to the hotel after dinner.","back"],["Put the milk ___ in the fridge.","back"],["It's late. Let's go ___ home.","back"]]],
+["A1","cold","cold.temperature","Adjective","At a low temperature.","“Cold” describes a low temperature. “I’m cold” tells someone how you feel.",[["It's very ___ outside. Put on a warm coat.","cold"],["My hands are ___ in the snow.","cold"],["I'd like some ___ water with ice, please.","cold","chilled"],["The soup is ___. Can you heat it up?","cold"],["Is it always this ___ here in winter?","cold"]]],
+["A1","cold","cold.illness","Noun","A common illness that makes your nose run.","You “catch a cold” when you first get sick. You “have a cold” while you are sick.",[["I've got a bad ___.","cold"],["She has a ___ and a sore throat.","cold"],["I caught a ___ last week.","cold"],["Is your ___ better, or are you still sneezing?","cold"],["My children get lots of ___ in winter.","colds"]]],
+["A1","cook","cook.prepare","Verb","Make food using heat.","Cook describes preparing food with heat. You can cook a meal or cook for someone.",[["I often ___ dinner for my family.","cook","make","prepare"],["Can you ___ rice in this pot?","cook","make"],["Who ___ this delicious soup?","cooked","made","prepared"],["My dad is ___ eggs in the kitchen.","cooking","making"],["We love to ___ together on weekends.","cook"]]],
+["A1","cook","cook.person","Noun","A person who prepares food.","A cook is a person. A good cook is someone who prepares food well.",[["My uncle is a ___ at our school.","cook","chef"],["Are you a good ___?","cook"],["The ___ in this café makes great soup.","cook","chef"],["They need two ___ for the hotel kitchen.","cooks","chefs"],["I'm a better ___ than my brother.","cook"]]],
+["A1","last","last.final","Adjective","At the end of a list or group.","The last person or thing in a group comes after all the others.",[["December is the ___ month of the year.","last","final"],["I ate the ___ piece of cake. There's none left.","last","final"],["What's the ___ letter of the alphabet?","last","final"],["This is our ___ stop. Everyone must get off.","last","final"],["She was the ___ person to leave the room.","last","final"]]],
+["A1","last","last.previous","Adjective","Just before this one.","Use “last” before a time word to talk about the recent past, as in “last week.”",[["I saw him ___ night.","last"],["We went to Spain ___ summer.","last"],["Where were you ___ Monday?","last"],["My sister started school ___ year.","last"],["Did you go out ___ weekend?","last"]]],
+["A2","take off","take.off.clothing","Phrasal verb","Remove something you are wearing.","“Take off” means remove clothing. You can say “take off your boots” or “take your boots off.” A pronoun goes in the middle, as in “take them off.”",[["Please ___ your muddy boots ___ before you come in.","take|off"],["It's warm in here. You can ___ your coat.","take off","remove"],["He ___ his glasses ___ to clean them.","took|off","slipped|off"],["Those gloves are wet. Why don't you ___ them ___?","take|off"],["I always ___ my shoes at the door.","take off","remove"]]],
+["A2","take off","take.off.flight","Phrasal verb","Leave the ground and begin to fly.","When an aircraft takes off, it leaves the ground. The aircraft is the subject and there is no object.",[["Our plane will ___ in ten minutes.","take off","lift off"],["The pilot waited for the fog to clear before ___.","taking off"],["What time did your flight ___?","take off","leave","depart"],["We watched a helicopter ___ from the roof.","take off","lift off"],["The wheels left the ground as the plane ___.","took off","lifted off"]]],
+["A2","pick up","pick.up.collect","Phrasal verb","Go somewhere to collect a person or thing.","“Pick up” can mean collect someone or something. Put a pronoun in the middle, as in “pick me up.”",[["Can you ___ me ___ at the station?","pick|up"],["I need to ___ a package at the post office.","pick up","collect"],["My aunt ___ the children ___ after school.","picked|up"],["Who's ___ the tickets from the theater?","picking up","collecting"],["Your order is ready. Come and ___ it ___ before six.","pick|up"]]],
+["A2","pick up","pick.up.lift","Phrasal verb","Lift something from a surface.","“Pick up” can describe lifting something by hand. Both “pick up the cup” and “pick the cup up” work.",[["She bent down to ___ a coin.","pick up","grab","lift"],["I dropped my pen. Could you ___ it ___?","pick|up"],["He ___ the baby ___ and held her close.","picked|up"],["Please ___ the toys on the floor.","pick up","gather"],["The box was too heavy for me to ___.","pick up","lift"]]],
+["A2","move","move.date","Verb","Change the date or time of an event.","Move can mean change the time of something. To introduces the new time or day.",[["Can we ___ our meeting to Friday?","move","change","reschedule"],["She ___ her appointment from two to four.","moved","changed","rescheduled"],["The game has been ___ to next Sunday.","moved","rescheduled","postponed"],["Could you ___ the lesson forward by an hour?","move","bring"],["We're ___ the party to another day.","moving","changing","rescheduling"]]],
+["A2","move","move.home","Verb","Go to live in a different place.","“Move” means change where you live. Say “move to” a town and “move into” a new home.",[["My family ___ to Canada when I was ten.","moved","relocated"],["When are you ___ into your new apartment?","moving"],["I'd like to ___ closer to my parents.","move","relocate"],["How many times have you ___ house?","moved"],["They decided to ___ from the city to the countryside.","move","relocate"]]],
+["A2","go out","go.out.social","Phrasal verb","Leave home for a social activity.","Go out often means spend time away from home for fun, often with friends.",[["Would you like to ___ for pizza tonight?","go out"],["We ___ for dinner on Friday.","went out"],["How often do you ___ with your friends?","go out"],["I'm too tired to ___ tonight. Let's stay home.","go out"],["My parents are ___ to celebrate their anniversary.","going out"]]],
+["A2","go out","go.out.light","Phrasal verb","Stop burning or shining.","When a light or flame goes out, it stops giving light. Nobody needs to switch it off.",[["All the lights ___ during the storm.","went out"],["Close the window or the candle will ___.","go out"],["The fire ___ while we were asleep.","went out","died out"],["Why did the street lights ___ so early?","go out"],["The little flame kept ___ in the wind.","going out"]]],
+["A2","put on","put.on.wear","Phrasal verb","Dress yourself in something.","“Put on” describes the action of getting dressed. With a pronoun, say “put it on.”",[["It's raining. ___ your jacket.","Put on","Wear"],["She ___ her shoes ___ and ran outside.","put|on","slipped|on"],["Here's your hat. ___ it ___ before we leave.","Put|on"],["I was ___ my socks when the phone rang.","putting on"],["He ___ a clean shirt every morning.","puts on","wears"]]],
+["A2","put on","put.on.music","Phrasal verb","Start some recorded music or a show.","Put on can mean choose something and start playing it for people to hear or watch.",[["Shall I ___ some music while we eat?","put on","play"],["She ___ a record ___ and we started dancing.","put|on"],["Can you ___ the next song?","put on","play"],["The kids chose a movie and I ___ it ___ for them.","put|on"],["We often ___ a podcast in the car.","put on","play"]]],
+["A2","get up","get.up.bed","Phrasal verb","Leave your bed after sleeping.","Get up describes leaving your bed. You can be awake for a while before you get up.",[["What time do you ___ on school days?","get up","rise"],["I woke up at six but didn't ___ until seven.","get up"],["She ___ early to catch the first bus.","gets up"],["We ___ late and missed breakfast.","got up"],["I hate ___ on dark winter mornings.","getting up"]]],
+["A2","get up","get.up.stand","Phrasal verb","Move to your feet from a seat or the ground.","“Get up” also means stand. You can get up from a chair or from the floor.",[["He ___ from his chair to open the door.","got up","stood up","rose"],["I fell on the ice and couldn't ___.","get up","stand up"],["Please ___ and give her your seat.","get up","stand up"],["She slowly ___ from the floor.","got up","stood up","rose"],["Do you need a hand ___ from that low sofa?","getting up","standing up"]]],
+["A2","go back","go.back.return","Phrasal verb","Return to a place.","“Go back” means return. Say “go back to the hotel” and “go back home.”",[["I forgot my keys. I need to ___ to the house.","go back","return"],["We ___ to the café for more cake.","went back","returned"],["Do you want to ___ there next summer?","go back","return"],["After lunch she ___ to her desk.","went back","returned"],["When are you ___ to London?","going back","returning"]]],
+["A2","go back","go.back.time","Phrasal verb","Move from the present to an earlier time in a story.","Go back can take the listener to an earlier point in time. A date or a length of time often follows.",[["Let's ___ in time to the year 1900.","go back"],["The story ___ ten years to their first meeting.","goes back","travels back"],["If you could ___ in time, what would you change?","go back","travel back"],["To tell you how we met, I need to ___ a few years.","go back"],["The film ___ to the day she was born.","goes back"]]],
+["A2","look for","look.for.search","Phrasal verb","Try to find something you have lost.","Keep “look for” together. The thing you want to find comes next, as in “look for my keys.”",[["I'm ___ my keys. Have you seen them?","looking for","searching for"],["We ___ the dog in every street.","looked for","searched for"],["Can you help me ___ my other shoe?","look for","find","search for"],["What are you ___ under the bed?","looking for","searching for"],["I spent an hour ___ my phone.","looking for","searching for"]]],
+["A2","look for","look.for.seek","Phrasal verb","Try to get something that meets your needs.","Look for can mean seek something suitable, such as a job or a new home.",[["We're ___ a bigger apartment near the park.","looking for","seeking"],["The café is ___ a new cook.","looking for","seeking","hiring"],["Are you ___ a full-time job?","looking for","seeking"],["I'm ___ a gift for my sister. Can you help?","looking for","after"],["They want to ___ a cheaper place to stay.","look for","find"]]],
+["A2","run","run.move","Verb","Move fast on your feet.","Run describes moving faster than walking. Its past form is ran.",[["We had to ___ to catch the bus.","run","hurry"],["She ___ five miles every morning.","runs","jogs"],["The children ___ across the field to their dad.","ran","rushed"],["How fast can you ___?","run"],["I saw a boy ___ down the street.","running","sprinting"]]],
+["A2","run","run.service","Verb","Travel regularly on a route.","When buses or trains run, they provide a service along a route.",[["Buses ___ every fifteen minutes.","run","come"],["Does this train ___ on Sundays?","run","operate"],["The last bus ___ from town to the airport at midnight.","runs","goes"],["No trains are ___ today because of the snow.","running","operating"],["The ferry only ___ in summer.","runs","operates"]]],
+["A2","miss","miss.late","Verb","Arrive too late to catch something.","Miss can mean fail to catch a train, bus or flight. The vehicle comes right after the verb.",[["Hurry or we'll ___ the train.","miss"],["I ___ the last bus, so I walked home.","missed"],["Did you ___ your flight because of the traffic?","miss"],["He often ___ the school bus on Mondays.","misses"],["We left early to avoid ___ our train.","missing"]]],
+["A2","miss","miss.feeling","Verb","Feel sad because someone or something is far away.","Miss can express the wish to be with someone or to enjoy something again.",[["I ___ my dog when I'm away from home.","miss"],["We're going to ___ you when you move.","miss"],["What do you ___ most about your old school?","miss"],["She ___ her family in Brazil.","misses"],["I really ___ playing football with my old friends.","miss"]]],
+["A2","change","change.different","Verb","Make or become different.","Change can describe something becoming different or someone making it different.",[["Leaves ___ color in the fall.","change"],["Can we ___ the date of our trip?","change","move"],["I wanted tea, but I ___ my mind.","changed"],["This town has ___ a lot in ten years.","changed","grown"],["The weather ___ quickly in the mountains.","changes"]]],
+["A2","change","change.money","Noun","Money you get back after paying too much.","Change is the money returned to you when you pay more than the price. It is usually uncountable.",[["The ticket was $8. I paid $10 and got $2 in ___.","change"],["Here's your receipt and your ___.","change"],["Keep the ___. It's a tip.","change"],["The machine didn't give me any ___ for my ten-dollar bill.","change"],["How much ___ did you get back from the cashier?","change"]]],
+["A2","book","book.read","Noun","Something with pages that you read.","A book is a written work. You can borrow a book from a library or read one on a screen.",[["I'm reading a ___ about a boy who lives at sea.","book","novel"],["How many pages are in this ___?","book","novel"],["I borrowed three ___ from the library.","books","novels"],["Who wrote your favorite ___?","book","novel"],["She closed her ___ and put it on the shelf.","book"]]],
+["A2","book","book.reserve","Verb","Arrange to use something at a future time.","Book means reserve in advance. You can book a room, a table or a ticket.",[["I'd like to ___ a table for two.","book","reserve"],["Have you ___ your hotel room yet?","booked","reserved"],["We ___ our tickets online last night.","booked","reserved","bought"],["Can I ___ an appointment for Friday?","book","make","schedule"],["He's ___ a seat on the morning train.","booking","reserving"]]],
+["A2","wear","wear.clothes","Verb","Have clothes on your body.","Wear describes what is already on your body. The past form is wore.",[["We ___ a uniform at school.","wear"],["What did you ___ to the party?","wear"],["He ___ a blue suit to the wedding.","wore"],["The girl ___ a red dress is my sister.","wearing"],["Is it warm enough to ___ shorts?","wear"]]],
+["A2","wear","wear.hair","Verb","Have your hair in a particular style.","“Wear” can describe a hairstyle. You can wear your hair short or in a ponytail.",[["She likes to ___ her hair short.","wear","have","keep"],["He ___ his hair in a ponytail.","wears","has","keeps"],["How did you ___ your hair for the wedding?","wear","style"],["I used to ___ my hair like that.","wear","have"],["She ___ her hair in two long braids.","wore","had"]]],
+["A2","break","break.damage","Verb","Damage something or make it stop working.","Break can describe damage to an object. Its past forms are broke and broken.",[["Be careful or you'll ___ that glass.","break","drop"],["Who ___ the kitchen window?","broke","smashed"],["I dropped my phone and ___ the screen.","broke","cracked"],["The toy ___ the first time we used it.","broke"],["Don't sit on that box. It might ___.","break","collapse"]]],
+["A2","break","break.rest","Noun","A short time to rest.","A break is a pause in an activity. Take a break and have a break are common expressions.",[["We've been driving for hours. Let's take a ___.","break","rest"],["Do you get a lunch ___ at work?","break"],["After a short ___, we started again.","break","rest"],["The children are on their morning ___.","break"],["I'd like a five-minute ___ before the next lesson.","break","rest"]]],
+["A2","park","park.place","Noun","A public green space in a town.","A park is an area where people can walk, play or relax outdoors.",[["Let's have a picnic in the ___.","park","garden"],["The city ___ has a lake and two playgrounds.","park"],["There's a small ___ behind our school.","park","garden"],["We walked through the ___ and fed the ducks.","park","garden"],["Dogs must be on a lead in this public ___.","park","garden"]]],
+["A2","park","park.car","Verb","Leave a vehicle in a place for a while.","Park is a verb when you leave a vehicle somewhere. You can use it with or without an object.",[["Where can I ___ my car?","park","leave"],["You can't ___ in front of this gate.","park","stop"],["She ___ her van outside the hotel.","parked","left"],["Is it free to ___ here on Sundays?","park"],["He had trouble ___ the car in that small space.","parking"]]],
+["B1","turn down","turn.down.volume","Phrasal verb","Make the sound or heat less strong.","“Turn down” means reduce a setting. With a pronoun, say “turn it down.”",[["Could you ___ the volume a little?","turn down","lower"],["The radio was too loud, so I ___ it ___.","turned|down"],["Please ___ the heat ___ once the soup begins to boil.","turn|down"],["Would you mind ___ the music?","turning down","lowering"],["She ___ the TV ___ to answer the phone.","turned|down"]]],
+["B1","turn down","turn.down.refuse","Phrasal verb","Say no to an offer or a request.","Turn down means refuse. You can turn down an offer or turn someone down.",[["Why did you ___ such a good offer?","turn down","refuse","decline","reject"],["He asked her to dance, but she ___ him ___.","turned|down"],["The bank ___ our request for a loan.","turned down","rejected","denied"],["I hated ___ the invitation, but I was busy.","turning down","declining","refusing"],["They offered me the job and I ___ it ___.","turned|down"]]],
+["B1","look up","look.up.search","Phrasal verb","Find a fact in a reference source.","“Look up” means search for information in a book or online. With a pronoun, say “look it up.”",[["If you don't know the word, ___ it ___ in a dictionary.","look|up"],["Can you ___ the train times online?","look up","find","check"],["I ___ her number ___ in my contacts.","looked|up"],["We spent an hour ___ old street names in the archives.","looking up","researching"],["I'll ___ the address before we leave.","look up","check"]]],
+["B1","look up","look.up.improve","Phrasal verb","Start getting better after a difficult time.","When things look up, a situation is improving. The subject is often things or business.",[["Things are finally ___ for our team.","looking up","improving"],["Business began to ___ in May.","look up","improve","pick up"],["After a tough winter, life was ___ again.","looking up","improving"],["I hope things ___ for you soon.","look up","improve"],["With two new customers, our prospects are ___.","looking up","improving"]]],
+["B1","give up","give.up.quit","Phrasal verb","Stop doing a habit or activity.","Give up can take a noun or an -ing form when someone stops a regular activity.",[["She ___ eating meat two years ago.","gave up","stopped","quit"],["I'm trying to ___ coffee.","give up","cut out","quit"],["Have you ever thought about ___ your weekend job?","giving up","quitting"],["He ___ tennis ___ after he hurt his shoulder.","gave|up"],["I don't want to ___ playing the piano.","give up","stop","quit"]]],
+["B1","give up","give.up.surrender","Phrasal verb","Stop trying because something is too hard.","Give up can stand alone when someone stops trying. The task can be clear from the context.",[["The puzzle is hard, but don't ___ yet.","give up","quit"],["I ___ after six attempts to open the jar.","gave up","quit"],["We were about to ___ when we found the path.","give up","quit"],["Even when she was losing, she refused to ___.","give up","quit"],["Do you know the answer, or do you ___?","give up"]]],
+["B1","work out","work.out.exercise","Phrasal verb","Exercise to stay fit.","Work out can stand alone when it means exercise. A time or place often follows.",[["I ___ at the gym before work.","work out","exercise","train"],["How often do you ___ with weights?","work out","exercise","train"],["She was ___ when I called.","working out","exercising","training"],["We ___ together for an hour yesterday.","worked out","exercised","trained"],["You can ___ at home without any equipment.","work out","exercise","train"]]],
+["B1","work out","work.out.solve","Phrasal verb","Find an answer by thinking or calculating.","You can “work out” a total or solve a problem. A question word can introduce the problem, as in “work out why it stopped.”",[["Can you ___ the total cost?","work out","figure out","calculate"],["I can't ___ why the printer won't start.","work out","figure out","understand"],["The answer isn't obvious. Let's ___ it ___ together.","work|out"],["She ___ how much each person owed.","worked out","figured out","calculated"],["It took us an hour to ___ the puzzle.","work out","solve","figure out"]]],
+["B1","put off","put.off.delay","Phrasal verb","Move a plan to a later time.","Put off means postpone. It can take an event or an activity in the -ing form.",[["Can we ___ the meeting until Monday?","put off","postpone","delay"],["I keep ___ cleaning the garage.","putting off","delaying"],["The match was ___ because of rain.","put off","postponed","delayed"],["Let's not ___ it ___ any longer.","put|off"],["They ___ the wedding for a year.","put off","postponed","delayed"]]],
+["B1","put off","put.off.discourage","Phrasal verb","Make someone lose interest in something.","Put someone off something means make it less attractive. Put the person between put and off.",[["That smell has ___ me ___ my lunch.","put|off"],["Did the long wait ___ you ___ going back?","put|off"],["The high price ___ a lot of buyers.","put off","discouraged","deterred"],["Don't let one bad lesson ___ you ___ driving.","put|off"],["What ___ people ___ trying new foods?","puts|off"]]],
+["B1","find out","find.out.discover","Phrasal verb","Learn a fact you did not know.","“Find out” means learn a new fact. A question word or a clause beginning with “that” often follows.",[["When did you ___ that they were twins?","find out","learn","discover"],["I just ___ who's moving in next door.","found out","learned","discovered","learnt"],["We were surprised to ___ how old the bridge was.","find out","learn","discover"],["She'll ___ the results tomorrow.","find out","learn","discover"],["I want to ___ where this photo was taken.","find out","know","learn"]]],
+["B1","find out","find.out.expose","Phrasal verb","Discover that someone has been dishonest.","Find someone out means uncover their dishonest behavior. This use is common in the passive.",[["He lied about his age and was soon ___.","found out","caught","exposed"],["If you cheat, the teacher will ___ you ___ eventually.","find|out"],["She changed the figures and hoped she wouldn't be ___.","found out","caught","exposed"],["The thief was ___ when he tried to sell the painting.","found out","caught","exposed"],["He had fooled everyone for years before a reporter ___ him ___.","found|out"]]],
+["B1","get on","get.on.board","Phrasal verb","Step onto public transportation.","When you board a vehicle, it follows “get on” directly. For example, you get on a bus or a train.",[["Where do we ___ the bus to the airport?","get on","board","catch"],["We ___ the wrong train by mistake.","got on","boarded"],["Please have your ticket ready before you ___.","get on","board"],["She dropped her bag while ___ the tram.","getting on","boarding"],["The last passenger ___ just before the doors closed.","got on","boarded"]]],
+["B1","get on","get.on.relationship","Phrasal verb","Have a friendly relationship.","“Get on with” describes a relationship. To say it is a good one, use “get on well with.”",[["Do you ___ well with your neighbors?","get on","get along"],["My cousins never ___ as children.","got on","got along"],["It's easy to ___ with our new boss.","get on","get along"],["How are you ___ with your roommate?","getting on","getting along"],["They disagree about work, but they ___ well outside the office.","get on","get along"]]],
+["B1","bring up","bring.up.mention","Phrasal verb","Introduce a topic into a conversation.","“Bring up” means introduce a topic. When the topic is already clear, say “bring it up.”",[["Who ___ the subject of money?","brought up","raised","mentioned"],["Please don't ___ it ___ at dinner.","bring|up"],["I'd like to ___ one more point.","bring up","raise","discuss"],["She was nervous about ___ the problem with her boss.","bringing up","raising","mentioning"],["That question was ___ at our last meeting.","brought up","raised"]]],
+["B1","bring up","bring.up.raise","Phrasal verb","Care for a child until they grow up.","Bring up can mean raise a child. Be brought up often introduces a place or family custom.",[["My grandparents ___ me ___ on a farm.","brought|up"],["Where were you ___?","brought up","raised"],["He ___ three children on his own.","brought up","raised"],["She was ___ to say thank you.","brought up","raised","taught"],["What was it like ___ twins in a small flat?","bringing up","raising"]]],
+["B1","take up","take.up.hobby","Phrasal verb","Start doing a new activity regularly.","Take up often introduces a new hobby, sport or interest. Use a noun or an -ing form after it.",[["I want to ___ swimming this summer.","take up","start","try"],["My dad ___ painting when he retired.","took up","started"],["Have you ever thought of ___ a new sport?","taking up","trying"],["She ___ chess at the age of twelve.","took up","started"],["I love tennis now, but I only ___ it ___ last year.","took|up"]]],
+["B1","take up","take.up.space","Phrasal verb","Use a certain amount of space or time.","When something takes up space or time, it occupies that much of it.",[["This sofa ___ half the room.","takes up","occupies"],["How much space does the app ___ on your phone?","take up","use"],["I won't ___ much of your time.","take up","take"],["Preparing the meal ___ most of the afternoon.","took up","took"],["Old photos are ___ too much space on my laptop.","taking up","using","occupying"]]],
+["B1","pass","pass.test","Verb","Succeed in a test.","Pass means achieve the result needed to succeed in a test or course.",[["I finally ___ my driving test on the third try.","passed"],["How many points do you need to ___ the exam?","pass"],["Only half the class ___ the final test.","passed"],["She's worried about ___ her math exam.","passing"],["If you study a little every day, you'll ___ easily.","pass"]]],
+["B1","pass","pass.hand","Verb","Hand something to another person.","Pass can take two objects. You can pass someone the salt or pass the salt to someone.",[["Could you ___ me the salt?","pass","hand","give"],["She ___ the note to the boy behind her.","passed","handed","gave"],["Please ___ these papers to the next group.","pass","hand","give"],["He ___ me a towel as I got out of the pool.","passed","handed","gave"],["Would you mind ___ me that bowl?","passing","handing"]]],
+["B1","charge","charge.cost","Verb","Ask someone to pay a price.","You can charge a price, charge a customer or do both. The item or service follows “for.”",[["How much do you ___ for delivery?","charge"],["The hotel ___ us extra for breakfast.","charged","billed"],["Do they ___ a fee to change the date?","charge"],["I won't ___ you for such a small repair.","charge","bill"],["She ___ twenty dollars an hour for lessons.","charges"]]],
+["B1","charge","charge.battery","Verb","Put electrical energy into a battery.","Charge means supply a battery with energy. Either the device or its battery can be the object.",[["I need to ___ my phone before we leave.","charge","recharge"],["Is there somewhere I can ___ my laptop?","charge","recharge"],["The battery is ___ very slowly.","charging","recharging"],["Have you ___ the camera for tomorrow?","charged","recharged"],["It takes two hours to ___ the bike fully.","charge","recharge"]]],
+["B1","check in","check.in.hotel","Phrasal verb","Register when you arrive at a hotel.","“Check in” means register as a guest. Use “at” before the name of the hotel.",[["What time can we ___ at the hotel?","check in"],["We ___ at reception and collected our keys.","checked in","registered"],["Please show your passport when you ___.","check in","register"],["They were ___ at the front desk when we arrived.","checking in"],["Is it possible to ___ before the room is ready?","check in"]]],
+["B1","check in","check.in.contact","Phrasal verb","Contact someone briefly to see how things are going.","Check in with someone means make brief contact, often to ask about progress or well-being.",[["I'll ___ with you after your first day.","check in","catch up"],["She ___ with her parents by phone every Sunday.","checks in"],["Thanks for ___ on me while I was ill.","checking in"],["Could you ___ with the team and see how they're doing?","check in"],["He sent a short message just to ___.","check in","say hello"]]],
+["B1","set off","set.off.journey","Phrasal verb","Start a journey.","“Set off” means start a journey. Use “for” before the destination. The past form is also “set off.”",[["We ___ for the coast before sunrise.","set off","set out","left"],["What time should we ___ tomorrow?","set off","set out","leave"],["They packed a lunch before ___ on foot.","setting off","setting out","leaving"],["If we ___ now, we'll get there by noon.","set off","set out","leave"],["The walkers ___ from the village square.","set off","set out","left"]]],
+["B1","set off","set.off.trigger","Phrasal verb","Make something start suddenly.","Set off can mean cause a sudden sound, reaction or series of events. The cause is the subject.",[["Burnt toast ___ the smoke alarm.","set off","triggered"],["One funny look ___ us both ___ laughing.","set|off"],["The dust can ___ a fit of sneezing.","set off","trigger","cause"],["Her remark ___ a lively debate.","set off","started","sparked","triggered"],["A clap of thunder ___ the dogs ___ barking.","set|off"]]],
+["B1","point","point.gesture","Verb","Show a direction with a finger.","Point to or point at can show where something is. You can also point in a direction.",[["She ___ to the seat beside her.","pointed","gestured"],["It's rude to ___ at people.","point"],["He ___ a finger at the map.","pointed"],["Which way is the arrow ___?","pointing","facing"],["I asked where the beach was, and he ___ south.","pointed","gestured"]]],
+["B1","point","point.purpose","Noun","The reason for doing something.","The point of something is its purpose. There is no point in doing something means it would be useless.",[["What's the ___ of this exercise?","point","purpose"],["There's no ___ in arguing about it now.","point","sense"],["The whole ___ of the trip was to relax.","point","aim","purpose"],["I don't see the ___ of buying a car we never use.","point","purpose"],["Is there any ___ in waiting here?","point","sense"]]],
+["B1","make up","make.up.invent","Phrasal verb","Invent a story or an excuse.","“Make up” means invent something. Put “it” between the two words, as in “make it up.”",[["Did you ___ that story?","make up","invent"],["I knew he was ___ it ___ as he went along.","making|up"],["She ___ an excuse for being late.","made up","invented"],["Let's ___ a game with these cards.","make up","invent","create"],["The children ___ a secret language.","made up","invented"]]],
+["B1","make up","make.up.friends","Phrasal verb","Become friends again after an argument.","“Make up” means become friends again. Use “with” to name the other person.",[["Have you two ___ since the argument?","made up","reconciled"],["They fight a lot, but they always ___.","make up","reconcile"],["He bought flowers to ___ with his sister after their fight.","make up"],["We finally ___ and started talking again.","made up","reconciled"],["An apology helped the two friends ___.","make up","reconcile"]]],
+["B2","carry out","carry.out.perform","Phrasal verb","Do a task or a piece of research.","Carry out means perform a planned task. The object is often a study, test or inspection.",[["The team ___ a survey of local shops.","carried out","conducted","did"],["Who's going to ___ the repairs?","carry out","do","perform"],["Further tests will be ___ next week.","carried out","conducted","performed","run"],["We need an independent firm to ___ the audit.","carry out","conduct","perform","do"],["The inspection took two days to ___.","carry out","complete","perform"]]],
+["B2","carry out","carry.out.obey","Phrasal verb","Put an order, promise or decision into effect.","Carry out can mean act on a decision or follow instructions. The focus is on doing what was agreed.",[["The staff were expected to ___ the manager's instructions.","carry out","follow","obey"],["She made a promise and intended to ___ it ___.","carry|out"],["How will the council ___ its decision?","carry out","implement"],["Our team is responsible for ___ the new policy.","carrying out","implementing"],["He refused to ___ an order he considered unfair.","carry out","follow","obey"]]],
+["B2","break down","break.down.fail","Phrasal verb","Stop working because of a mechanical problem.","When a vehicle or machine breaks down, it stops functioning. No object follows.",[["Our van ___ halfway to the coast.","broke down","stalled"],["What would we do if the freezer ___?","broke down","failed"],["This printer keeps ___.","breaking down","jamming"],["The lift has ___ twice this month.","broken down","stopped working"],["I hope the car doesn't ___ on the way home.","break down"]]],
+["B2","break down","break.down.divide","Phrasal verb","Separate something complex into smaller parts.","You can “break down” a big task into smaller steps. Use “into” before the parts.",[["Could you ___ the costs for me?","break down","explain"],["She ___ the project ___ into weekly tasks.","broke|down"],["Let's ___ it ___ into three simple steps.","break|down"],["The figures are ___ by age and location.","broken down","grouped"],["I find it helpful to ___ a long chapter into sections.","break down","divide","split"]]],
+["B2","come across","come.across.find","Phrasal verb","Find something by chance.","Come across takes an object directly. The discovery is usually unexpected.",[["I ___ an old postcard while clearing the attic.","came across","found","stumbled on"],["Have you ever ___ this expression before?","come across","seen","encountered"],["We ___ a tiny bakery on a side street.","came across","found"],["She was surprised to ___ her name in the book.","come across","find"],["While researching the building, he ___ some early plans.","came across","found","uncovered"]]],
+["B2","come across","come.across.impression","Phrasal verb","Give people a certain impression.","“Come across as” introduces the impression you give. It can be followed by an adjective or a noun phrase.",[["I hope I didn't ___ as rude.","come across","sound"],["She ___ as very confident in interviews.","comes across"],["How did I ___ in the meeting?","come across","sound"],["He can ___ as cold until you get to know him.","come across"],["Your message might ___ as a complaint.","come across"]]],
+["B2","take over","take.over.control","Phrasal verb","Gain control of a company or organization.","Take over means assume control. A company can take over another company or be taken over.",[["A larger firm ___ the family business.","took over","bought","acquired"],["The newspaper was ___ by a local publisher.","taken over","bought","acquired"],["Which company is planning to ___ the airline?","take over","buy","acquire"],["They bought enough shares to ___ the company.","take over","control"],["Two investors tried to ___ the whole business ___.","take|over"]]],
+["B2","take over","take.over.replace","Phrasal verb","Start doing a task in another person's place.","You “take over from” the person you replace. Use “as” before the new role.",[["I'm tired of driving. Can you ___ for a while?","take over"],["She ___ from me as team captain.","took over"],["Who's ___ your classes while you're away?","taking over"],["The night shift will ___ at ten.","take over"],["When the guide lost his voice, his assistant ___.","took over","stepped in"]]],
+["B2","put up","put.up.display","Phrasal verb","Attach something where people can see it.","Put up means place a sign or notice on a wall or other visible surface.",[["Can we ___ a notice in the library?","put up","post","display"],["Someone ___ these posters ___ overnight.","put|up"],["We need to ___ a sign by the entrance.","put up","hang","display"],["I printed the timetable and ___ it ___ on the fridge.","put|up"],["The photos were ___ along the hallway.","put up","hung","displayed"]]],
+["B2","put up","put.up.host","Phrasal verb","Give someone a place to sleep temporarily.","Put someone up means let them stay at your home for a short time. Put pronouns in the middle.",[["Could you ___ me ___ for the night?","put|up"],["A friend ___ us ___ while we looked for a flat.","put|up"],["We can ___ two guests in the spare room.","put up","host","accommodate"],["Thanks for ___ my parents ___ last weekend.","putting|up"],["The hotel was full, so my cousin offered to ___ us ___.","put|up"]]],
+["B2","draw up","draw.up.prepare","Phrasal verb","Prepare a formal written document.","Draw up means create a detailed written plan, list or agreement. The past participle is drawn.",[["We asked a designer to ___ a plan for the garden.","draw up","prepare","draft","create"],["The committee ___ a list of priorities.","drew up","prepared","compiled","made"],["A new timetable is being ___ for the summer.","drawn up","prepared","created"],["Who ___ this agreement?","drew up","drafted","wrote"],["They spent the morning ___ a budget.","drawing up","drafting","preparing"]]],
+["B2","draw up","draw.up.stop","Phrasal verb","Arrive in a vehicle and stop.","When a vehicle draws up, it moves close and stops. A place often follows this use.",[["A black taxi ___ outside the hotel.","drew up","pulled up","stopped"],["As we waited, a car ___ beside us.","drew up","pulled up","stopped"],["The coach ___ at the entrance and the doors opened.","drew up","pulled up","stopped"],["We watched a van ___ next to the gate.","draw up","pull up","stop"],["A line of cars had ___ outside the theater.","drawn up","pulled up","stopped"]]],
+["B2","go through","go.through.experience","Phrasal verb","Experience a difficult period or event.","Go through takes a situation as its object. It often suggests an experience that is hard to bear.",[["She's ___ a difficult time at work.","going through","having"],["I know what you're ___.","going through","experiencing"],["The company ___ a period of rapid change.","went through","experienced"],["He's ___ a lot since we last met.","gone through","been through","experienced"],["I hope we never have to ___ that again.","go through","experience"]]],
+["B2","go through","go.through.examine","Phrasal verb","Examine a set of things carefully.","Go through can mean check items one by one, often to find something or correct mistakes.",[["Let's ___ your answers one by one.","go through","review","check"],["I ___ every drawer looking for the receipt.","went through","searched"],["Could you ___ the figures with me?","go through","check","review"],["She spent the afternoon ___ old files.","going through","sorting through","reviewing"],["Have you ___ the guest list for duplicate names?","gone through","reviewed","checked"]]],
+["B2","call off","call.off.cancel","Phrasal verb","Cancel a planned event.","“Call off” means cancel a planned event. When the event is already clear, say “call it off.”",[["They had to ___ the match because the pitch was flooded.","call off","cancel"],["The search was ___ at dusk.","called off","ended"],["Why did you ___ the wedding ___?","call|off"],["If fewer than five people sign up, we'll ___ it ___.","call|off"],["The organizers are considering ___ the race.","calling off","canceling","cancelling"]]],
+["B2","call off","call.off.recall","Phrasal verb","Tell a person or animal to stop chasing or bothering someone.","Call someone off means order them to stop pursuing or disturbing someone. The object names who must stop.",[["Please ___ your dog. It's chasing my cat.","call off","call back"],["The farmer ___ his dogs ___ just in time.","called|off"],["Can't you ___ the reporters ___ and give her some peace?","call|off"],["The puppy was chasing ducks, so I ___ him ___.","called|off"],["It took a whistle to ___ the sheepdog ___ the startled geese.","call|off"]]],
+["B2","hold up","hold.up.delay","Phrasal verb","Delay someone or something.","Hold up means prevent progress for a time. Be held up is common when explaining a delay.",[["Sorry I'm late. I was ___ in traffic.","held up","delayed","stuck"],["What's ___ the delivery?","holding up","delaying"],["A missing form ___ the entire process ___.","held|up"],["Don't wait for me. I don't want to ___ you ___.","hold|up"],["The work has been ___ by heavy rain.","held up","delayed"]]],
+["B2","hold up","hold.up.support","Phrasal verb","Support something so it stays in place.","Hold up means keep something from falling. The subject provides the support.",[["Two stone columns ___ the balcony.","hold up","support"],["What ___ the roof of this tent?","holds up","supports"],["We used a stack of books to ___ the shelf ___.","hold|up"],["The ceiling was ___ by wooden beams.","held up","supported"],["His belt was the only thing ___ his trousers ___.","holding|up"]]],
+["B2","cut down","cut.down.reduce","Phrasal verb","Use or do less of something.","Cut down on introduces the thing you want to reduce. You can also cut an amount down to a target.",[["We're trying to ___ on food waste.","cut down","cut back"],["She ___ the speech ___ to ten minutes.","cut|down"],["I need to ___ on the time I spend online.","cut down","cut back"],["Have you considered ___ on car trips?","cutting down","cutting back"],["He ___ on sugar in his tea.","cut down","cut back"]]],
+["B2","cut down","cut.down.fell","Phrasal verb","Make a tree fall by cutting its trunk.","Cut down takes a tree or plant as its object. Cut has the same form in the present and past.",[["Why did they ___ that old oak?","cut down","remove","fell"],["The dead tree was ___ last winter.","cut down","removed","felled"],["We had to ___ it ___ after the storm.","cut|down"],["They're ___ trees to build a road.","cutting down","removing","felling"],["The gardener ___ the damaged apple tree ___.","cut|down"]]],
+["B2","give away","give.away.donate","Phrasal verb","Give something to someone for free.","“Give away” means let someone have something for free. Use “to” before the recipient.",[["We're moving and want to ___ our old furniture.","give away","donate"],["She ___ all her books ___ before the trip.","gave|away"],["The shop is ___ free samples today.","giving away","handing out"],["What did you do with the tickets? I ___ them ___.","gave|away"],["He decided to ___ half his prize money.","give away","donate"]]],
+["B2","give away","give.away.reveal","Phrasal verb","Reveal a secret, sometimes by accident.","Give away can mean make hidden information known. A person's expression can give them away.",[["Don't ___ the ending of the movie.","give away","reveal","spoil"],["He tried to look calm, but his hands ___ him ___.","gave|away"],["Which clue ___ the answer?","gave away","revealed"],["I nearly ___ the surprise by mentioning the cake.","gave away","revealed","spoiled"],["Her accent ___ her ___ as soon as she spoke.","gave|away"]]],
+["B2","pull out","pull.out.withdraw","Phrasal verb","Decide to stop taking part.","Pull out of introduces the event or project someone leaves. A reason often follows.",[["Three sponsors ___ of the festival.","pulled out","withdrew"],["She had to ___ of the race with a sore ankle.","pull out","drop out","withdraw"],["What happens if the investor ___?","pulls out","withdraws"],["They were considering ___ of the deal.","pulling out","withdrawing"],["One of the bands has ___ at the last minute.","pulled out","dropped out","withdrawn"]]],
+["B2","pull out","pull.out.traffic","Phrasal verb","Move a vehicle into a road or away from a stop.","“Pull out” describes a vehicle moving into traffic or leaving a station. Use “of” before the starting point.",[["A bus ___ in front of us without warning.","pulled out"],["Look both ways before you ___ of the driveway.","pull out"],["The train was ___ of the station as we arrived.","pulling out"],["I waited for a gap in traffic before ___.","pulling out"],["A taxi ___ from the side of the road.","pulled out"]]],
+["B2","account for","account.for.explain","Phrasal verb","Explain why something happened.","Account for means explain the cause of a fact or event. The fact follows for.",[["How do you ___ the difference in price?","account for","explain"],["Bad weather could ___ the sudden drop in visitors.","account for","explain"],["That still doesn't ___ his absence.","account for","explain"],["Can anyone ___ these missing pages?","account for","explain"],["The team is trying to ___ the unusual results.","account for","explain"]]],
+["B2","account for","account.for.proportion","Phrasal verb","Make up a proportion of a total.","Account for can introduce a share or percentage. The subject names the part being measured.",[["Rent ___ half my monthly spending.","accounts for","makes up","takes up"],["Online orders ___ nearly a third of sales.","account for","make up","represent"],["What share of the budget does travel ___?","account for","make up","represent"],["Last year, visitors from abroad ___ 40% of our guests.","accounted for","made up","represented"],["Small firms ___ most of the businesses here.","account for","make up","represent"]]],
+["B2","stand for","stand.for.represent","Phrasal verb","Be the full meaning of a letter or abbreviation.","Stand for links letters or symbols to the words or ideas they represent.",[["What does the P on this map ___?","stand for","mean"],["The letter N ___ north on this map.","stands for","means","represents"],["Do you know what these initials ___?","stand for","mean","represent"],["In this chart, blue ___ water.","stands for","means","represents"],["Each dot ___ a hundred people.","stands for","represents"]]],
+["B2","stand for","stand.for.tolerate","Phrasal verb","Accept behavior that is unpleasant or unfair.","“Stand for” means tolerate. It often follows “won’t” when someone refuses to accept bad behavior.",[["I won't ___ that kind of language.","stand for","put up with","tolerate","accept"],["Why should we ___ such poor service?","stand for","put up with","tolerate","accept"],["The coach won't ___ cheating.","stand for","tolerate","accept","put up with"],["I'm not going to ___ any more excuses.","stand for","put up with","tolerate","accept"],["Would you ___ being treated like that?","stand for","put up with","tolerate","accept"]]],
+["B2","stick to","stick.to.follow","Phrasal verb","Continue to follow a plan or rule.","Stick to means keep following what was agreed. Its past form is stuck to.",[["Let's ___ the original plan.","stick to","follow","keep to"],["It's hard to ___ a tight budget.","stick to","keep to","stay within"],["She ___ her schedule all week.","stuck to","kept to","followed"],["Thanks for ___ the rules.","sticking to","keeping to","following"],["If everyone ___ the time limit, we'll finish early.","sticks to","keeps to"]]],
+["B2","stick to","stick.to.attach","Phrasal verb","Stay attached to a surface.","“Stick to” describes a physical connection between two surfaces, as in “the label sticks to the jar.”",[["This label won't ___ wet glass.","stick to","adhere to"],["A wet leaf ___ my shoe.","stuck to","clung to"],["How do you stop the rice from ___ the pan?","sticking to"],["The tape had ___ the bottom of the box.","stuck to"],["Dust ___ the screen so easily.","sticks to","clings to"]]],
+["C1","wind up","wind.up.finish","Phrasal verb","Bring an event or activity to an end.","“Wind up” means bring something to a close. Here “wind” rhymes with “find.” The past form is “wound up.”",[["Let's ___ the discussion before lunch.","wind up","wrap up","end","finish"],["The chair ___ the meeting with a brief summary.","wound up","wrapped up","ended","closed"],["It's getting late. We should ___ things ___.","wind|up"],["We're ___ the tour with a show in Leeds.","winding up","wrapping up","finishing"],["She ___ her speech by thanking the volunteers.","wound up","wrapped up","concluded","ended"]]],
+["C1","wind up","wind.up.result","Phrasal verb","Find yourself in a situation you did not expect.","Wind up can mean end up. A place, description or -ing form shows the unexpected result.",[["We took a wrong turn and ___ at the harbor.","wound up","ended up"],["How did you ___ running your own bakery?","wind up","end up"],["If we keep arguing, we'll ___ missing the train.","wind up","end up"],["I only went in for bread and ___ buying half the shop.","wound up","ended up"],["They never imagined they'd ___ as business partners.","wind up","end up"]]],
+["C1","turn out","turn.out.result","Phrasal verb","Prove to be a certain way in the end.","Turn out can introduce an unexpected result. It often takes an adjective or a verb beginning with to.",[["The repair ___ to be far simpler than we expected.","turned out","proved"],["How did the photographs ___ in the end?","turn out","come out"],["It ___ that we had grown up on the same street.","turned out","transpired"],["Despite the delay, everything ___ well.","turned out","worked out"],["What seemed like a setback ___ to be a blessing.","turned out","proved"]]],
+["C1","turn out","turn.out.attend","Phrasal verb","Show up for an event, often in large numbers.","When people turn out, they attend an event. Use “for” to name the event and “to” to introduce their purpose.",[["Thousands ___ to welcome the runners home.","turned out","showed up","gathered"],["How many residents ___ for the public meeting?","turned out","showed up","came"],["Voters are expected to ___ in record numbers.","turn out","show up"],["Even in the rain, fans ___ to greet the team.","turned out","showed up","came"],["Thanks to everyone who ___ for the cleanup.","turned out","showed up","came"]]],
+["C1","draw on","draw.on.resource","Phrasal verb","Use knowledge or resources you already have.","Draw on introduces the experience, knowledge or supply that helps you do something. Draw upon is a formal alternative.",[["The novel ___ the writer's childhood memories.","draws on","draws upon","uses"],["We had to ___ our savings to finish the project.","draw on","draw upon","use","tap into"],["She ___ years of experience to settle the dispute.","drew on","drew upon","used"],["Which sources did you ___ for the lecture?","draw on","draw upon","use"],["The course encourages students to ___ their own observations.","draw on","draw upon","use"]]],
+["C1","draw on","draw.on.time","Phrasal verb","Pass slowly as a period of time advances.","A period of time can draw on. This use often appears in a clause beginning with as.",[["As the evening ___, the hall gradually emptied.","drew on","wore on","progressed"],["The afternoon ___ with no sign of a decision.","drew on","wore on","dragged on"],["As winter ___, supplies grew scarce.","drew on","wore on","progressed"],["The night was ___ and the guests were growing sleepy.","drawing on","wearing on"],["As the meeting ___, even the chair looked restless.","drew on","wore on","dragged on"]]],
+["C1","fall through","fall.through.plan","Phrasal verb","Fail to happen after being arranged.","When a deal or arrangement falls through, it fails before completion. The plan is the subject.",[["The sale ___ when the buyer pulled out.","fell through","collapsed"],["What if our travel arrangements ___ at the last minute?","fall through"],["Several promising deals have ___ this year.","fallen through","collapsed"],["The funding ___ just before filming began.","fell through"],["With the merger likely to ___, staff began looking elsewhere.","fall through","collapse","fail"]]],
+["C1","fall through","fall.through.gaps","Phrasal verb","Go unnoticed because a system fails to provide support.","Fall through the cracks is an idiom for being missed by a system that should help or notice someone.",[["Without regular follow-ups, some students ___ the cracks.","fall through","slip through"],["We need a system that stops small requests from ___ the cracks.","falling through","slipping through"],["His application ___ the cracks during the move.","fell through","slipped through"],["How many families have ___ the cracks in the current system?","fallen through","slipped through"],["A named contact makes it less likely that anyone will ___ the cracks.","fall through","slip through"]]],
+["C1","set out","set.out.explain","Phrasal verb","Present ideas or details in a clear order.","Set out means explain in an organized way. Reports often set out aims, reasons or requirements.",[["The opening chapter ___ the aims of the study.","sets out","outlines","presents","describes"],["Please ___ your reasons in writing.","set out","explain","outline","state"],["Our priorities are ___ in the annual report.","set out","listed","outlined"],["She began by ___ the options available to us.","setting out","outlining","explaining"],["The panel ___ its findings in a letter.","set out","outlined","explained"]]],
+["C1","set out","set.out.intend","Phrasal verb","Start with a particular aim in mind.","Set out to do something means begin with that intention. The infinitive names the goal.",[["We never ___ to change the entire system.","set out","intended","planned"],["What did the researchers ___ to prove?","set out","aim","hope"],["She achieved everything she had ___ to do.","set out","hoped","planned"],["The documentary ___ to challenge a popular belief.","sets out","aims","seeks"],["He ___ to write a short essay and ended up with a book.","set out","aimed","hoped"]]],
+["C1","write off","write.off.dismiss","Phrasal verb","Decide too quickly that someone or something has no chance.","Write someone off as something means dismiss them as unlikely to succeed. The past participle is written.",[["Don't ___ our team ___ just yet.","write|off"],["Critics ___ the idea as unrealistic.","wrote off","dismissed"],["She was ___ as a serious candidate far too early.","written off","dismissed"],["It would be a mistake to ___ his chances.","write off","dismiss","discount"],["People kept ___ him ___, but he won in the end.","writing|off"]]],
+["C1","write off","write.off.loss","Phrasal verb","Record a debt or an asset as a loss.","Write off can mean accept in the accounts that money or value cannot be recovered.",[["The company agreed to ___ the remaining debt.","write off","cancel","forgive"],["The unpaid balance was ___ as a loss.","written off"],["How much bad debt did the firm ___ last year?","write off"],["They stopped trying to collect the money and ___ it ___.","wrote|off"],["The business is ___ the value of its obsolete equipment.","writing off"]]],
+["C1","put down","put.down.attribute","Phrasal verb","Treat something as the reason for a result.","To “put something down to” a cause is to credit that cause with the result. The result goes between “put” and “down to.”",[["I ___ his silence ___ to nerves.","put|down"],["What do you ___ your success ___ to?","put|down"],["She ___ the error ___ to a lack of sleep.","put|down"],["The drop in attendance was ___ to the weather.","put down"],["We were wrong to ___ it all ___ to chance.","put|down"]]],
+["C1","put down","put.down.belittle","Phrasal verb","Make someone feel unimportant or foolish.","Put someone down means criticize or belittle them, often in front of others.",[["He keeps ___ me ___ in front of the team.","putting|down"],["I don't need to ___ others ___ to feel confident.","put|down"],["She felt ___ by the remark.","put down","belittled"],["Why do you always ___ yourself ___ like that?","put|down"],["A good mentor can challenge you without ___ you ___.","putting|down"]]],
+["C1","lay out","lay.out.arrange","Phrasal verb","Arrange objects so they can be seen or used.","Lay out means arrange things on a surface. The past form is laid.",[["She ___ the samples in order of size.","laid out","arranged","spread out"],["We ___ the maps ___ on the floor.","laid|out"],["Could you ___ the tools on the workbench?","lay out","set out","arrange"],["The exhibits were ___ in neat rows.","laid out","arranged","displayed"],["He was ___ the pieces before starting the puzzle.","laying out","arranging","setting out"]]],
+["C1","lay out","lay.out.spend","Phrasal verb","Spend a substantial amount of money.","Lay out can mean pay a sum, often reluctantly. The amount comes before on or for.",[["I'm reluctant to ___ that much on a single chair.","lay out","spend","shell out"],["They ___ a fortune on new equipment.","laid out","spent","shelled out"],["How much did you ___ on the renovation?","lay out","spend","shell out"],["We'd already ___ over a thousand dollars on repairs.","laid out","spent","shelled out"],["Is it worth ___ so much for one evening?","laying out","spending","shelling out"]]],
+["C1","run up","run.up.debt","Phrasal verb","Accumulate a large bill or debt.","Run up often takes a financial amount or a bill as its object. It suggests a total growing over time.",[["They ___ huge debts in their first year.","ran up","accumulated"],["How did you ___ such a large phone bill?","run up","rack up"],["Guests can ___ quite a bill at the minibar.","run up","build up"],["The club had ___ debts of over a million dollars.","run up","accumulated"],["She was worried about ___ more charges.","running up","accumulating"]]],
+["C1","run up","run.up.sew","Phrasal verb","Make something quickly with a sewing machine.","Run up can mean sew a simple item quickly. You can run up a skirt or run a skirt up.",[["I can ___ a pair of curtains in an afternoon.","run up","sew","make"],["She ___ a dress ___ from a length of cotton.","ran|up"],["Could you ___ some cushion covers from this fabric?","run up","sew","make"],["It took him an hour to ___ the costume ___ on his sewing machine.","run|up"],["My aunt ___ a skirt from an old tablecloth.","ran up","sewed","made"]]],
+["C1","take in","take.in.absorb","Phrasal verb","Understand or absorb new information.","Take in means process what you hear or see. The object can be a whole clause.",[["There was too much detail to ___ at once.","take in","absorb","process"],["I was too stunned to ___ it all ___.","take|in"],["She paused to let us ___ the news.","take in","absorb","process"],["I hadn't fully ___ what he was suggesting.","taken in","understood","grasped"],["It's hard to listen and ___ every word at the same time.","take in","absorb","process"]]],
+["C1","take in","take.in.deceive","Phrasal verb","Make someone believe something false.","Be taken in by someone means be deceived. In the active form, the person deceived is the object.",[["Don't be ___ by the glossy packaging.","taken in","fooled","deceived","misled"],["His innocent expression ___ us all ___.","took|in"],["I can't believe I was ___ by such a clumsy trick.","taken in","fooled","deceived"],["The story sounded convincing enough to ___ anyone ___.","take|in"],["Very few readers were ___ by the fake diary.","taken in","fooled","deceived"]]],
+["C1","go off","go.off.spoil","Phrasal verb","Become unfit to eat or drink.","In British English, food that goes off is no longer fresh enough to eat.",[["This milk smells as if it's ___.","gone off","spoiled","spoilt","gone bad"],["Fish can ___ quickly in hot weather.","go off","spoil","go bad"],["By morning, the cream had ___.","gone off","spoiled","spoilt","gone bad"],["How can you tell whether the meat has ___?","gone off","spoiled","spoilt","gone bad"],["Eat the leftovers before they ___.","go off","spoil","go bad"]]],
+["C1","go off","go.off.dislike","Phrasal verb","Stop liking something you used to enjoy.","In British English, go off can take a person or thing as its object when you lose your liking for them.",[["I used to love olives, but I've ___ them lately.","gone off"],["She ___ coffee for a while and switched to tea.","went off"],["What made you ___ a band you used to adore?","go off"],["I'm starting to ___ the idea of moving abroad.","go off","dislike"],["He ___ detective novels after reading too many in a row.","went off"]]],
+["C1","come off","come.off.success","Phrasal verb","Succeed as intended despite uncertainty.","When a plan comes off, it works as hoped. The plan or attempt is the subject.",[["It was a bold experiment, but it ___ beautifully.","came off","worked","succeeded","paid off"],["I doubt the deal will ___ without more support.","come off","go through"],["None of his attempts at humor ___ last night.","came off","worked","landed"],["If this plan ___, we'll double our capacity.","comes off","works","succeeds"],["The trick had never ___ in rehearsal.","come off","worked","succeeded"]]],
+["C1","come off","come.off.appear","Phrasal verb","Give a particular impression to others.","Come off as introduces how a person or remark appears, especially in conversation.",[["I worry that my reply will ___ as dismissive.","come off","come across"],["He ___ as rather impatient in the debate.","came off","came across"],["She manages to sound confident without ___ as arrogant.","coming off","coming across"],["That joke might ___ as insensitive.","come off","come across"],["Did I ___ as too eager in the interview?","come off","come across"]]],
+["C1","hold out","hold.out.resist","Phrasal verb","Continue resisting pressure or difficulty.","“Hold out” can mean keep going despite pressure. Use “for” before a length of time.",[["The smaller shops couldn't ___ against the competition for long.","hold out","survive"],["How much longer can the team ___ under this pressure?","hold out","hang on"],["Everyone else had agreed, but two members were still ___.","holding out","resisting"],["She ___ for weeks before finally agreeing.","held out","resisted"],["We tried to persuade him, but he ___ until Friday.","held out","resisted"]]],
+["C1","hold out","hold.out.offer","Phrasal verb","Offer the possibility of a desirable outcome.","Hold out can introduce hope, a promise or a prospect. The possibility is its object.",[["The talks ___ little hope of an early agreement.","hold out","offer"],["The discovery ___ the promise of cheaper materials.","holds out","offers"],["Does the proposal ___ any prospect of real change?","hold out","offer"],["The mayor ___ the possibility of a compromise.","held out","offered"],["Their reply ___ no hope of a refund.","held out","offered","gave"]]],
+["C1","make out","make.out.discern","Phrasal verb","Manage to see or hear something with difficulty.","Make out means distinguish something that is hard to perceive. It often follows can or could.",[["I could barely ___ the outline of the island.","make out","see","discern"],["Can you ___ the signature at the bottom?","make out","read","decipher"],["The recording was too faint for me to ___ the words.","make out","hear","understand"],["I knew there was a number, but I couldn't ___ it ___.","make|out"],["Through the fog we could just ___ two figures.","make out","see","discern"]]],
+["C1","make out","make.out.claim","Phrasal verb","Present something as true, often misleadingly.","Make out can introduce a claim or a description that exaggerates or misrepresents the facts.",[["It's nowhere near as easy as they ___.","make out","claim","suggest"],["He ___ that he'd never met her before.","made out","claimed","pretended"],["Why do you always ___ me ___ to be the unreasonable one?","make|out"],["She tried to ___ that the decision was hers.","make out","claim","pretend"],["The job wasn't as glamorous as the advert ___.","made out","suggested","implied"]]],
+["C1","see through","see.through.deception","Phrasal verb","Recognize the truth behind a false appearance.","See through takes the deception or the person deceiving you as its object. Keep the two words together.",[["Most of the audience ___ his disguise at once.","saw through"],["I could ___ her attempt to flatter me.","see through"],["How did you ___ the trick so quickly?","see through"],["They had already ___ his elaborate excuse.","seen through"],["It's easy to ___ such an obvious bluff.","see through"]]],
+["C1","see through","see.through.finish","Phrasal verb","Stay with a task until it is completed.","See something through means finish it despite difficulties. The object goes between see and through.",[["We've come this far. Let's ___ it ___.","see|through"],["She was determined to ___ the project ___ to the end.","see|through"],["I promised to ___ the reforms ___, whatever happened.","see|through"],["We need someone capable of ___ the transition ___.","seeing|through"],["He stayed on for a year to ___ the merger ___.","see|through"]]]];
+const meanings=source.map(([level,head,id,part,hint,note,items])=>{
+ const sense={level,head,id,part,hint,note};
+ sense.items=items.map(([sentence,...solutions],n)=>({
+   sense,id:id+'.'+(n+1),parts:sentence.split('___'),sentence,
+   solutions:solutions.map(a=>a.split('|'))
+ }));
+ return sense;
+});
+const groups=new Map();
+for(const s of meanings){
+ if(!groups.has(s.head)) groups.set(s.head,[]);
+ groups.get(s.head).push(s);
+}
+const levels=['A1','A2','B1','B2','C1'];
+const join=(q,answers)=>q.parts.map((t,i)=>t+(answers[i]||'')).join('');
+const asPhrase=a=>a.join(' ');
+function clean(s){
+ return s.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().replace(/[.?!,;:]+$/,'').trim();
+}
+function match(q,raw){
+ const value=clean(raw);
+ return q.solutions.find(a=>clean(asPhrase(a))===value ||
+    (a.length===2 && clean(a[0]+q.parts[1]+a[1])===value));
+}
+function mix(list){
+ const items=[...list];
+ for(let i=items.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [items[i],items[j]]=[items[j],items[i]];
+ }
+ return items;
+}
+const seenItems=new Map(),seenSenses=new Map(),reviewQueue=new Map();
+const count=(m,key)=>m.get(key)||0;
+const sortByUse=(list,usage)=>mix(list).sort((a,b)=>count(usage,a.id)-count(usage,b.id));
+let level='All',mode='shuffle',reviewing=false,practice,revision,firstPair=true;
+function newDeck(){
+ const pool=meanings.filter(s=>level==='All'||s.level===level);
+ let picks=[];
+ if(mode==='compare'){
+   const pairs=mix([...groups.values()].map(pair=>pair.filter(s=>pool.includes(s))).filter(pair=>pair.length===2));
+   const uses=pair=>pair.reduce((n,s)=>n+count(seenSenses,s.id),0);
+   pairs.sort((a,b)=>uses(a)-uses(b));
+   const example=pairs.findIndex(pair=>pair[0].head==='take off');
+   if(firstPair&&example>=0){pairs.unshift(...pairs.splice(example,1));firstPair=false;}
+   for(const pair of pairs.slice(0,5)) picks.push(...mix(pair));
+ }else{
+   const candidates=sortByUse(pool,seenSenses).slice(0,10);
+   while(candidates.length&&picks.length<10){
+     let index=candidates.findIndex(s=>!picks.length||s.head!==picks[picks.length-1].head);
+     if(index===-1){
+       const extra=candidates.shift();
+       picks.unshift(extra);
+     }else picks.push(candidates.splice(index,1)[0]);
+   }
+ }
+ return session(picks.map(s=>sortByUse(s.items,seenItems)[0]));
+}
+function session(deck){return {deck,responses:[],index:0,draft:'',hint:false,seen:-1};}
+const active=()=>reviewing?revision:practice;
+const current=()=>active().deck[active().index];
+function restart(){
+ if(reviewing)revision=session(mix(reviewQueue.values()).slice(0,10));
+ else practice=newDeck();
+ render();
+}
+function switchPage(toReview){
+ if(reviewing===toReview)return;
+ reviewing=toReview;
+ if(reviewing&&(!reviewQueue.size||!revision||revision.index>=revision.deck.length)) revision=session(mix(reviewQueue.values()).slice(0,10));
+ render();
+}
+function stats(){
+ const s=active(),total=s.deck.length,n=s.responses.length,ok=s.responses.filter(r=>r.ok).length;
+ text('reviewCount',reviewQueue.size);
+ $('reviewCount').classList.toggle('hot',!!reviewQueue.size);
+ text('correct',ok);text('missed',n-ok);
+ text('sessionName',reviewing?'Review session':'This session');
+ text('fraction',n+' / '+total);
+ const segments=$('segments');
+ segments.replaceChildren(...s.deck.map((q,i)=>node('span','',i<n?s.responses[i].ok?'hit':'miss':'')));
+ segments.setAttribute('aria-label',n+' of '+total+' answered');
+ show('segments',total>0);
+ $('new').disabled=reviewing&&!reviewQueue.size;
+}
+function totals(){
+ const pool=meanings.filter(s=>level==='All'||s.level===level);
+ const number=pool.reduce((sum,s)=>sum+s.items.length,0);
+ $('total').querySelector('span').textContent=number+' questions · '+pool.length+' meanings';
+ $('total').title=(level==='All'?'All levels':level)+' · Browse the library';
+}
+function prompt(q,filled,ok){
+ const box=$('prompt');
+ box.replaceChildren();
+ q.parts.forEach((part,i)=>{
+   box.append(document.createTextNode(part));
+   if(i===q.parts.length-1)return;
+   const gap=node('span',filled?filled[i]:'',filled?'filled'+(ok?'':' solution'):'gap');
+   if(!filled){gap.setAttribute('role','img');gap.setAttribute('aria-label','blank');}
+   box.append(gap);
+ });
+}
+function hint(){
+ const s=active(),q=current();
+ if(!q)return;
+ const visible=s.hint;
+ $('hintBtn').setAttribute('aria-expanded',String(visible));
+ $('hintBtn').querySelector('span').textContent=visible?'Hide hint':'Show hint';
+ show('clue',visible);
+ text('initial',visible?asPhrase(q.solutions[0]).split(' ').map(w=>w[0]+'…').join(' '):'');
+ text('hintText',visible?q.sense.hint:'');
+}
+function giveFeedback(q,r){
+ const key=q.solutions[0],chosen=r.solution||key;
+ $('result').classList.toggle('incorrect',!r.ok);
+ icon($('result').querySelector('i'),r.ok?'tick':'repeat');
+ text('verdict',(r.ok?'Correct':r.reveal?'Answer':'Model answer')+' · '+asPhrase(chosen));
+ setNote('typed',!r.ok&&!r.reveal&&/^[\x20-\x7e’‘“”]+$/.test(r.raw)?'You typed “'+r.raw+'”':'');
+ const other=q.solutions.filter(a=>a!==chosen);
+ const altList=other.map(asPhrase).join(' · ');
+ setNote('alternates',other.length?(chosen===key?'Also accepted: ':'Target answer'+(other.length>1?' and alternatives':'')+': ')+altList:'');
+ text('why',q.sense.note);
+ const s=active(),showPair=!reviewing&&mode==='compare'&&s.index%2===1;
+ show('contrast',showPair);
+ if(showPair){
+   const a=s.deck[s.index-1].sense,b=q.sense;
+   $('contrast').replaceChildren(node('b',b.head+' · Two meanings'),node('p','1. '+a.hint),node('p','2. '+b.hint));
+ }
+ $('next').querySelector('span').textContent=s.index===s.deck.length-1?'See results':(!reviewing&&mode==='compare'&&s.index%2===0?'Next meaning':'Next question');
+}
+function summary(){
+ const s=active(),total=s.deck.length,ok=s.responses.filter(r=>r.ok).length;
+ const pending=reviewQueue.size;
+ let title=reviewing?'Review complete':'Session complete';
+ let copy='You got '+ok+' out of '+total+' right.';
+ if(!total){
+   title='Nothing to review yet';
+   copy='Missed and revealed answers will appear here. You can practice them again without losing your place.';
+ }else if(reviewing){
+   copy+=pending?' '+pending+(pending===1?' question remains':' questions remain')+' in Review.':' Your review list is clear.';
+ }else if(total>ok){
+   copy+=' Practice the missed questions in Review.';
+ }
+ text('summaryTitle',title);text('summaryCopy',copy);
+ show('redo',!reviewing||pending>0);
+ show('resume',reviewing||pending>0);
+ text('redo',reviewing?'Review again':'Next session');
+ text('resume',reviewing?'Back to practice':'Review mistakes');
+}
+function render(){
+ stopAudio();
+ setNote('speechError','');
+ setNote('answerMessage','');
+ const s=active(),q=current(),r=s.responses[s.index];
+ text('title',reviewing?'Review':mode==='compare'?'Compare meanings':'Fill in the blank');
+ for(const id of ['practice','review']){
+   if((id==='review')===reviewing) $(id).setAttribute('aria-current','page');
+   else $(id).removeAttribute('aria-current');
+ }
+ show('filters',!reviewing);show('back',reviewing);
+ $('level').value=level;
+ for(const id of ['shuffle','compare'])$(id).setAttribute('aria-pressed',String(mode===id));
+ totals();stats();show('quiz',!!q);show('summary',!q);
+ if(!q){summary();return;}
+ if(!reviewing&&s.seen!==s.index){
+   seenItems.set(q.id,count(seenItems,q.id)+1);
+   seenSenses.set(q.sense.id,count(seenSenses,q.sense.id)+1);
+   s.seen=s.index;
+ }
+ const split=q.parts.length>2;
+ $('quiz').dataset.senseId=q.sense.id;
+ $('quiz').dataset.questionId=q.id;
+ $('quiz').setAttribute('aria-label','Question '+(s.index+1)+' of '+s.deck.length);
+ text('badge',q.sense.level);text('part',q.sense.part);
+ setNote('pairInfo',mode==='compare'&&!reviewing?'Pair '+(Math.floor(s.index/2)+1)+' of '+s.deck.length/2+' · '+(s.index%2?'Same word, different meaning':'Two meanings of one word or phrase'):'');
+ show('form',!r);show('feedback',!!r);show('hintBtn',!r);
+ hint();
+ prompt(q,r&&(r.solution||q.solutions[0]),r&&r.ok);
+ $('answer').value=s.draft;
+ $('answer').placeholder=split?'Type both parts in order':'Type your answer';
+ $('answer').setAttribute('aria-label',split?'Both missing parts in order':'Missing word or phrase');
+ text('instruction',split?'Enter the missing parts in order.':'Type the missing word or phrase.');
+ if(r)giveFeedback(q,r);
+}
+const mobile=()=>window.matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+function focusAnswer(){
+ if(current()&&!active().responses[active().index]&&!mobile()&&!$('panel').open)$('answer').focus({preventScroll:true});
+}
+function advance(){
+ const s=active();if(!s.responses[s.index])return;
+ s.index++;s.draft='';s.hint=false;
+ render();
+ if(!current())$('summaryTitle').focus({preventScroll:true});
+ else focusAnswer();
+ if($('title').getBoundingClientRect().top<0) $('title').scrollIntoView({block:'start'});
+}
+function grade(reveal){
+ const q=current(),s=active();
+ if(!q||s.responses[s.index])return;
+ const raw=$('answer').value.trim();
+ if(!reveal&&!clean(raw)){
+   setNote('answerMessage','Type an answer or choose Reveal answer.');
+   $('answer').focus();return;
+ }
+ const solution=!reveal&&match(q,raw);
+ s.hint=false;
+ s.responses.push({ok:!!solution,solution,raw,reveal});
+ if(!solution)reviewQueue.set(q.id,q);
+ else if(reviewing)reviewQueue.delete(q.id);
+ render();
+ $('next').focus({preventScroll:true});
+ if($('next').getBoundingClientRect().bottom>window.innerHeight-6)
+    $('next').scrollIntoView({block:'nearest'});
+}
+$('form').onsubmit=e=>{e.preventDefault();grade(false);};
+$('answer').oninput=()=>{active().draft=$('answer').value;setNote('answerMessage','');};
+$('hintBtn').onclick=()=>{active().hint=!active().hint;hint();focusAnswer();};
+$('reveal').onclick=()=>grade(true);
+$('next').onclick=advance;
+$('redo').onclick=()=>{restart();focusAnswer();};
+$('resume').onclick=()=>switchPage(!reviewing);
+$('review').onclick=()=>switchPage(true);
+$('practice').onclick=$('back').onclick=()=>switchPage(false);
+$('practice').setAttribute('aria-label','Practice');
+$('new').setAttribute('aria-label','Start a new session');
+$('new').title='Start a new session';
+let pendingChange;
+function askRestart(newMode,newLevel){
+ const s=active();
+ const apply=()=>{level=newLevel;mode=newMode;restart();focusAnswer();};
+ $('level').value=level;
+ if(current()&&(s.responses.length||s.draft.trim())){
+   pendingChange=apply;
+   text('restartNote','This will replace your current session. Your review list will be kept.');
+   openPanel('restart','Start a new session?');
+ }else apply();
+}
+$('new').onclick=()=>askRestart(mode,level);
+$('level').onchange=()=>askRestart(mode,$('level').value);
+for(const id of ['compare','shuffle']) $(id).onclick=()=>{if(mode!==id)askRestart(id,level);};
+$('confirm').onclick=()=>{$('panel').close();pendingChange();};
+$('keep').onclick=$('close').onclick=()=>$('panel').close();
+$('panel').onclick=e=>{if(e.target===$('panel')){
+ const b=$('panel').getBoundingClientRect();
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('panel').close();
+}};
+$('panel').onclose=()=>{stopAudio();};
+function openPanel(id,title){
+ stopAudio();
+ for(const el of document.querySelectorAll('.dialogScroll>section'))el.hidden=el.id!==id;
+ text('panelTitle',title);
+ $('panel').showModal();
+ $('panel').querySelector('.dialogScroll').scrollTop=0;
+}
+$('help').onclick=()=>openPanel('how','How to play');
+function library(){
+ const term=clean($('search').value);
+ $('matches').replaceChildren();
+ for(const [head,senses] of groups){
+   if(!head.includes(term))continue;
+   const entry=node('details',''),brief=node('summary',head);
+   brief.append(node('small',senses[0].level));entry.append(brief);
+   for(const s of senses) entry.append(node('p',s.hint),node('code',s.id));
+   $('matches').append(entry);
+ }
+ if(!$('matches').childElementCount)text('matches','No matching words. Try a shorter search.');
+}
+$('search').oninput=library;
+$('library').onclick=$('total').onclick=()=>{
+ text('libraryIntro',groups.size+' words and phrases · '+meanings.length+' meanings · '+meanings.reduce((n,s)=>n+s.items.length,0)+' original questions');
+ $('levels').replaceChildren();
+ for(const lv of levels){
+   const list=meanings.filter(s=>s.level===lv),row=node('div','');
+   row.append(node('b',lv),node('span',list.reduce((n,s)=>n+s.items.length,0)+' questions · '+list.length+' meanings'));
+   $('levels').append(row);
+ }
+ $('search').value='';library();openPanel('catalog','Practice library');
+};
+// Draw a decorative waveform locally. The speech engine does not expose a signal.
+const svgNS='http://www.w3.org/2000/svg',wave=document.createElementNS(svgNS,'svg');
+wave.setAttribute('viewBox','0 0 480 40');wave.setAttribute('preserveAspectRatio','none');wave.setAttribute('aria-hidden','true');
+for(let i=0;i<80;i++){
+ const bar=document.createElementNS(svgNS,'rect');
+ const h=Math.round(4+30*Math.pow(Math.sin(i*.18+.3),2)*(.40+.58*Math.abs(Math.sin(i*5.4)))+4*Math.sin(i*.6)**2);
+ for(const [key,val] of Object.entries({x:i*6+1,y:20-h/2,width:3.8,height:h,rx:1.9}))bar.setAttribute(key,val);
+ bar.style.animationDelay=(-i*.17)+'s';wave.append(bar);
+}
+$('wave').append(wave);
+const engine=window.speechSynthesis;
+const supported=!!engine&&typeof window.SpeechSynthesisUtterance==='function';
+let voices=[],choice='',playing=null,hasVoiceList=false;
+const audioHelp='No English voice is available. Install an English voice in your device settings, then try again.';
+const notSupported='This browser does not support speech playback. Try a browser with speech synthesis enabled.';
+const voiceKey=v=>v.voiceURI+'#'+v.lang+'#'+v.name;
+const selectedVoice=()=>voices.find(v=>voiceKey(v)===choice)||voices[0];
+const isEnglish=v=>/^en(?:[-_]|$)/i.test(v.lang);
+function voiceName(v){
+ const label=v.name.replace(/[^\x20-\x7E]/g,'').replace(/\(\s*\)/g,'').trim();
+ return (label||'English voice '+(1+voices.indexOf(v)))+' ('+v.lang.replace(/[^a-zA-Z0-9_-]/g,'')+')'+(v.localService?' · On device':' · Other');
+}
+function refreshVoices(){
+ if(supported)try{
+   const score=v=>Number(!!v.localService)*100+Number(!!v.default)*20+
+     Number(/^(Samantha|Daniel|Ava|Alex|Karen|Moira|Tessa|Rishi|Microsoft (Jenny|Aria|Zira|David))\b/.test(v.name))*10+
+     Number(v.lang==='en-US')*2+Number(v.lang==='en-GB');
+   const all=engine.getVoices();
+   hasVoiceList=all.length>0;
+   voices=all.filter(isEnglish).sort((a,b)=>score(b)-score(a));
+ }catch{voices=[];}
+ const opts=$('voice');
+ opts.replaceChildren(new Option('Automatic'+(voices.length?' · '+voiceName(voices[0]):''),''));
+ for(const voice of voices)opts.add(new Option(voiceName(voice),voiceKey(voice)));
+ if(!voices.some(v=>voiceKey(v)===choice))choice='';
+ opts.value=choice;
+ const v=selectedVoice();
+ text('voiceInfo',!supported?notSupported:v?(v.localService?'This English voice runs on your device.':'Your browser may use an online speech service for this voice.'):'No English voice is listed yet. Test playback or install an English voice in your device settings.');
+}
+function playState(isPlaying,sample){
+ const on=isPlaying&&!sample;
+ document.querySelector('.player').classList.toggle('playing',on);
+ icon($('play').querySelector('i'),on?'stop':'play');
+ const caption=on?'Stop playback':'Play sentence';
+ $('play').setAttribute('aria-label',caption);
+ $('play').title=caption+' (Alt + P)';
+ $('wave').title=caption;
+ $('sample').replaceChildren(node('i',''),document.createTextNode(isPlaying&&sample?'Stop playback':'Test voice'));
+ icon($('sample').querySelector('i'),isPlaying&&sample?'stop':'play');
+}
+function stopAudio(){
+ if(!playing)return;
+ const state=playing;
+ playing=null;
+ clearTimeout(state.timer);
+ state.utterance.onend=state.utterance.onerror=state.utterance.onstart=null;
+ try{engine.cancel();}catch{}
+ playState(false,false);
+ if(state.sample)text('sampleInfo','');
+}
+function speak(sample=false){
+ if(playing){stopAudio();return;}
+ const where=sample?'sampleInfo':'speechError';
+ const report=msg=>setNote(where,msg);
+ report('');
+ if(!supported){report(notSupported);return;}
+ const q=current(),r=active().responses[active().index];
+ if(!sample&&!q)return;
+ // Only the original sentence fragments and the literal word "blank" go to
+ // the engine before grading. Typed input never becomes speech.
+ const message=sample?'Welcome to Gapnote. Listen to the sentence.':r?join(q,r.solution||q.solutions[0]):q.parts.join(' blank ').replace(/\s+([,.?!;:])/g,'$1').replace(/\s+/g,' ').trim();
+ refreshVoices();
+ const voice=selectedVoice();
+ const failure='Playback failed. Try a different English voice in Audio settings or check your device audio.';
+ if(!voice&&hasVoiceList){report(audioHelp);return;}
+ let state;
+ try{
+   const u=new SpeechSynthesisUtterance(message);
+   if(voice)u.voice=voice;
+   u.lang=voice?voice.lang.replace('_','-'):'en-US';
+   u.rate=Number($('rate').value);
+   state={utterance:u,sample,timer:null};playing=state;
+   const finish=msg=>{
+     if(playing!==state)return;
+     playing=null;
+     clearTimeout(state.timer);
+     playState(false,false);
+     report(msg);
+   };
+   const timeOut=()=>{if(playing===state){stopAudio();report(voice?failure:audioHelp);}};
+   state.timer=setTimeout(timeOut,7000);
+   u.onstart=()=>{if(playing===state){
+     clearTimeout(state.timer);state.timer=setTimeout(timeOut,Math.max(20000,message.length*280/u.rate));
+   }};
+   u.onend=()=>finish(sample?'Voice test finished.':'');
+   u.onerror=e=>finish(!voice||['language-unavailable','voice-unavailable'].includes(e.error)?audioHelp:failure);
+   playState(true,sample);
+   engine.speak(u);
+ }catch{stopAudio();report(failure);}
+}
+$('speedOptions').replaceChildren(...[...$('rate').options].map(o=>o.cloneNode(true)));
+for(const id of ['rate','speedOptions'])$(id).onchange=()=>{
+ const again=playing&&playing.sample;
+ const activePlayback=!!playing;
+ stopAudio();
+ $('speedOptions').value=$('rate').value=$(id).value;
+ if(activePlayback)speak(again);
+};
+$('settings').onclick=()=>{
+ refreshVoices();text('sampleInfo','');
+ openPanel('audioOptions','Audio settings');
+};
+$('voice').onchange=()=>{stopAudio();choice=$('voice').value;refreshVoices();text('sampleInfo','');};
+$('sample').onclick=()=>speak(true);
+$('play').onclick=$('wave').onclick=e=>{
+ speak();
+ if(e.detail>0&&!mobile()){
+   if(active().responses[active().index])$('next').focus({preventScroll:true});
+   else focusAnswer();
+ }
+};
+if(supported)engine.addEventListener?.('voiceschanged',refreshVoices);
+window.addEventListener('pagehide',stopAudio);
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||$('panel').open)return;
+ if(e.altKey&&e.code==='KeyP'&&current()){e.preventDefault();if(!e.repeat)speak();return;}
+ if(e.key==='Enter'&&e.repeat){e.preventDefault();return;}
+ if(e.key==='Enter'&&e.target===document.body&&current()){
+   e.preventDefault();
+   if(active().responses[active().index])advance();
+   else grade(false);
+ }
+});
+refreshVoices();
+restart();
+focusAnswer();
+})();
+
+</script>
+</body>
+</html>
